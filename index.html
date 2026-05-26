@@ -6,1041 +6,1411 @@
   <title>CliVet — Ambulatorio Veterinario Vomero | Napoli dal 1990</title>
   <meta name="description" content="CliVet, ambulatorio veterinario al Vomero di Napoli dal 1990. Clinica, chirurgia, diagnostica, ortopedia, cardiologia, day hospital. Solo su appuntamento: 081 560 4403." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'ink':    '#0A0F1C',
-            'ink2':   '#111827',
-            'card':   '#1C2333',
-            'green':  '#3CB648',
-            'green2': '#2d9138',
-            'gold':   '#D4A847',
-            'muted':  '#94A3B8',
-            'light':  '#F1F5F9',
-            'border': '#1E2D40',
-          },
-          fontFamily: {
-            sans:  ['Inter', 'ui-sans-serif', 'system-ui'],
-            serif: ['"Playfair Display"', 'Georgia', 'ui-serif'],
-          },
-        }
-      }
-    }
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap" rel="stylesheet" />
 
   <style>
-    /* ─── Base ─── */
-    * { box-sizing: border-box; }
-    body { background: #0A0F1C; color: #F1F5F9; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #EDF5EC; color: #111111; font-family: 'Inter', sans-serif; overflow-x: hidden; }
     img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
 
-    /* ─── Gradients ─── */
-    .grad-green { background: linear-gradient(135deg,#3CB648,#7ee88a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .grad-gold  { background: linear-gradient(135deg,#D4A847,#f0cc7a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .grad-white { background: linear-gradient(135deg,#F1F5F9,#CBD5E1); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    /* ── Titoli in corsivo Playfair Display ── */
+    h2, h3 { font-family: 'Playfair Display', serif !important; font-style: italic !important; }
 
-    /* ─── Nav ─── */
-    .nav-blur { backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); background:rgba(10,15,28,0.92); }
-    #mobile-menu { display:none; } #mobile-menu.open { display:block; }
-    .logo-box { border:2px solid #3CB648; border-radius:8px; padding:3px 10px; }
-
-    /* ─── Buttons ─── */
-    .btn-primary {
-      background: linear-gradient(135deg,#3CB648,#2d9138);
-      box-shadow: 0 0 28px rgba(60,182,72,.32);
-      transition: box-shadow .25s, transform .15s;
-      border-radius: 14px;
-    }
-    .btn-primary:hover { box-shadow:0 0 48px rgba(60,182,72,.55); transform:translateY(-2px); }
-    .btn-secondary {
-      border: 2px solid rgba(60,182,72,.4);
-      transition: border-color .2s, background .2s, transform .15s;
-      border-radius: 14px;
-    }
-    .btn-secondary:hover { border-color:#3CB648; background:rgba(60,182,72,.08); transform:translateY(-2px); }
-
-    /* ─── Hero ─── */
-    .hero-bg {
-      background:
-        radial-gradient(ellipse 65% 60% at 65% -5%, rgba(60,182,72,.13), transparent),
-        radial-gradient(ellipse 40% 40% at 5% 90%, rgba(212,168,71,.08), transparent);
-    }
-    .hero-grid {
-      background-image: linear-gradient(rgba(60,182,72,.05) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(60,182,72,.05) 1px, transparent 1px);
-      background-size: 52px 52px;
+    /* ── Impronte sfondo globale (fixed, faint) ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 55'%3E%3Cellipse cx='25' cy='39' rx='13' ry='11' fill='%232B5F1C'/%3E%3Cellipse cx='11' cy='23' rx='6' ry='7.5' transform='rotate(-20 11 23)' fill='%232B5F1C'/%3E%3Cellipse cx='22' cy='15' rx='6' ry='7.5' fill='%232B5F1C'/%3E%3Cellipse cx='33' cy='15' rx='6' ry='7.5' fill='%232B5F1C'/%3E%3Cellipse cx='41' cy='23' rx='6' ry='7.5' transform='rotate(20 41 23)' fill='%232B5F1C'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 130px 143px;
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* ─── Circular image (hero, "chi siamo", team) ─── */
-    .circle-frame {
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid rgba(60,182,72,.25);
-      box-shadow: 0 0 80px rgba(60,182,72,.18), 0 40px 80px rgba(0,0,0,.5);
+    /* ── Impronta watermark decorativa (per sezioni) ── */
+    .paw-wm { position: absolute; pointer-events: none; user-select: none; }
+
+    /* ── Buttons ── */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #E8A700; color: #111; font-family: 'Poppins', sans-serif;
+      font-weight: 800; font-size: 12px; letter-spacing: .07em; text-transform: uppercase;
+      padding: 11px 14px 11px 20px; border-radius: 50px;
+      box-shadow: 0 4px 18px rgba(232,167,0,.32);
+      transition: background .2s, transform .15s, box-shadow .2s;
     }
-    .ring-spin {
-      position:absolute; inset:-18px; border-radius:50%;
-      border:2px dashed rgba(60,182,72,.2);
-      animation: spin 30s linear infinite;
+    .btn-gold:hover { background: #D4940A; transform: translateY(-2px); box-shadow: 0 8px 26px rgba(232,167,0,.42); }
+    .btn-gold .arr { background: #111; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: #111; font-family: 'Poppins', sans-serif;
+      font-weight: 800; font-size: 12px; letter-spacing: .07em; text-transform: uppercase;
+      padding: 11px 14px 11px 20px; border-radius: 50px; border: 2px solid #111;
+      transition: background .2s, transform .15s;
     }
-    .ring-spin-slow {
-      position:absolute; inset:-30px; border-radius:50%;
-      border:1px dashed rgba(212,168,71,.15);
-      animation: spin 45s linear infinite reverse;
+    .btn-outline-dark:hover { background: rgba(0,0,0,.04); transform: translateY(-2px); }
+    .btn-outline-dark .arr { background: #111; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .btn-gold-lg {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #E8A700; color: #111; font-family: 'Poppins', sans-serif;
+      font-weight: 800; font-size: 14px; letter-spacing: .07em; text-transform: uppercase;
+      padding: 15px 18px 15px 28px; border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(232,167,0,.32);
+      transition: background .2s, transform .15s;
     }
-    @keyframes spin { to { transform:rotate(360deg); } }
+    .btn-gold-lg:hover { background: #D4940A; transform: translateY(-2px); }
+    .btn-gold-lg .arr { background: #111; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    /* ─── Blob frame (organic shape) ─── */
-    .blob { border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%; overflow:hidden; }
-    .blob2 { border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%; overflow:hidden; }
-    .blob3 { border-radius: 50% 50% 35% 65% / 60% 40% 55% 45%; overflow:hidden; }
+    /* ── Cards ── */
+    .card { background: #fff; border: 1px solid #C5DEC5; border-radius: 20px; box-shadow: 0 2px 12px rgba(43,95,28,.05); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(43,95,28,.10); border-color: rgba(43,95,28,.28); }
+    .icon-bg { background: rgba(43,95,28,.07); border: 1px solid rgba(43,95,28,.13); }
 
-    /* ─── Organic blob decorations (background blobs) ─── */
-    .deco-blob {
-      position:absolute; border-radius:60% 40% 55% 45% / 45% 55% 40% 60%;
-      filter:blur(48px); pointer-events:none;
+    /* ── Photo / image cards ── */
+    .photo-card { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,.10); }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .photo-card:hover img { transform: scale(1.04); }
+    .photo-card-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,30,10,.88) 35%, transparent 100%); }
+    .photo-card-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; }
+
+    /* ── Gallery ── */
+    .gallery-item { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #C5DEC5; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* ── Review cards ── */
+    .review-card { background: #fff; border: 1px solid #C5DEC5; border-radius: 18px; padding: 24px; box-shadow: 0 2px 10px rgba(43,95,28,.04); transition: border-color .25s, transform .25s; }
+    .review-card:hover { border-color: rgba(43,95,28,.28); transform: translateY(-3px); }
+    .stars { color: #F59E0B; }
+    .platform-tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(43,95,28,.05); border: 1px solid #C5DEC5; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #5E7A66; }
+
+    /* ── Reveal ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Consultant photo ── */
+    .consultant-photo { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(43,95,28,.25); flex-shrink: 0; }
+
+    /* ── Map ── */
+    .map-wrap { border-radius: 16px; overflow: hidden; border: 1px solid #C5DEC5; }
+
+    /* ── Section accent ── */
+    .section-line { width: 48px; height: 4px; background: linear-gradient(90deg, #2B5F1C, #5AB548); border-radius: 2px; }
+
+    /* ── Glow anim ── */
+    @keyframes glow { 0%,100%{box-shadow:0 0 8px rgba(43,95,28,.15);}50%{box-shadow:0 0 20px rgba(43,95,28,.38);} }
+    .appt-glow { animation: glow 2.5s ease-in-out infinite; }
+
+    /* ── Mobile nav ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* ── Wave ── */
+    .wave-bottom { display: block; width: 100%; line-height: 0; }
+
+    /* ══ DOG MASCOT ══ */
+    #dog-mascot {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 99;
+      pointer-events: none;
+      will-change: transform;
+      display: none;
+    }
+    @media (min-width: 768px) { #dog-mascot { display: block; } }
+
+    .dog-mascot-svg { filter: drop-shadow(0 4px 12px rgba(0,0,0,.16)); }
+
+    /* Leg transform boxes */
+    #dog-mascot .d-fl, #dog-mascot .d-fr,
+    #dog-mascot .d-bl, #dog-mascot .d-br {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+    }
+    #dog-mascot .dtail {
+      transform-box: fill-box;
+      transform-origin: 0% 80%;
+      transition: transform .35s ease;
+    }
+    #dog-mascot .dear {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
     }
 
-    /* ─── Cards ─── */
-    .card { background:#1C2333; border:1px solid #1E2D40; border-radius:20px; transition:transform .25s, box-shadow .25s, border-color .25s; }
-    .card:hover { transform:translateY(-5px); box-shadow:0 24px 48px rgba(60,182,72,.10); border-color:rgba(60,182,72,.30); }
-    .icon-bg { background:radial-gradient(circle, rgba(60,182,72,.12) 0%, transparent 70%); border:1px solid rgba(60,182,72,.22); }
+    @keyframes leg-a     { 0%,100%{transform:rotate(-24deg);} 50%{transform:rotate(24deg);} }
+    @keyframes leg-b     { 0%,100%{transform:rotate(24deg);}  50%{transform:rotate(-24deg);} }
+    @keyframes dog-bob   { 0%,100%{transform:translateY(0);}  50%{transform:translateY(-5px);} }
+    @keyframes tail-wag  { 0%,100%{transform:rotate(0deg);}   50%{transform:rotate(42deg);} }
+    @keyframes ear-flap  { 0%,100%{transform:rotate(0deg);}   50%{transform:rotate(-12deg);} }
 
-    /* ─── Image cards (with photo + overlay) ─── */
-    .photo-card { position:relative; overflow:hidden; border-radius:20px; }
-    .photo-card img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
-    .photo-card:hover img { transform:scale(1.05); }
-    .photo-card-grad { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,15,28,.92) 35%, transparent 100%); }
-    .photo-card-body { position:absolute; bottom:0; left:0; right:0; padding:22px; }
+    /* Walking state */
+    #dog-mascot.walking .dog-bob-g { animation: dog-bob  .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-fl      { animation: leg-a    .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-fr      { animation: leg-b    .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-bl      { animation: leg-b    .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-br      { animation: leg-a    .38s ease-in-out infinite; }
+    #dog-mascot.walking .dear      { animation: ear-flap .38s ease-in-out infinite; }
+    #dog-mascot.walking .dtail     { transform: rotate(-22deg); }
 
-    /* ─── Gallery grid ─── */
-    .gallery-item { position:relative; overflow:hidden; border-radius:18px; border:1px solid #1E2D40; }
-    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
-    .gallery-item:hover img { transform:scale(1.06); }
+    /* Idle state */
+    #dog-mascot.idle .dtail        { animation: tail-wag .75s ease-in-out infinite; }
 
-    /* ─── Stat strip ─── */
-    .stat-strip { background:linear-gradient(90deg,#0e1624,#111827,#0e1624); border-top:1px solid #1E2D40; border-bottom:1px solid #1E2D40; }
+    /* ══ PAW PRINTS ══ */
+    .paw-print {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+    }
+    @keyframes paw-stamp {
+      0%   { transform: scale(0) rotate(var(--rot, 0deg)); opacity: 0; }
+      55%  { transform: scale(1.4) rotate(calc(var(--rot, 0deg) + 5deg)); opacity: .85; }
+      100% { transform: scale(1)   rotate(var(--rot, 0deg)); opacity: .13; }
+    }
+    .paw-print.stamped { animation: paw-stamp .48s cubic-bezier(.36,.07,.19,.97) forwards; }
 
-    /* ─── Section accent line ─── */
-    .section-line { width:48px; height:4px; background:linear-gradient(90deg,#3CB648,#7ee88a); border-radius:2px; }
+    /* ══ FLYING PARROT (scroll-driven) ══ */
+    #flying-parrot {
+      position: fixed;
+      top: 6px;
+      left: 0;
+      z-index: 97;
+      pointer-events: none;
+      will-change: transform;
+      display: none;
+    }
+    @media (min-width: 768px) { #flying-parrot { display: block; } }
 
-    /* ─── Appointment badge ─── */
-    @keyframes glow { 0%,100%{box-shadow:0 0 8px rgba(60,182,72,.28);}50%{box-shadow:0 0 22px rgba(60,182,72,.58);} }
-    .appt { animation:glow 2.5s ease-in-out infinite; }
+    .fp-wing-t { transform-box: fill-box; transform-origin: 100% 100%; }
+    .fp-wing-b { transform-box: fill-box; transform-origin: 100% 0%; }
 
-    /* ─── Social proof ─── */
-    .review-card { background:#1C2333; border:1px solid #1E2D40; border-radius:18px; padding:24px; transition:border-color .25s, transform .25s; }
-    .review-card:hover { border-color:rgba(60,182,72,.30); transform:translateY(-3px); }
-    .stars { color:#FBBF24; }
-    .platform-tag { display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,.05); border:1px solid #1E2D40; border-radius:20px; padding:3px 10px; font-size:11px; color:#94A3B8; }
+    @keyframes fp-wing-up   { 0%,100%{transform:rotate(0deg)}  50%{transform:rotate(-38deg)} }
+    @keyframes fp-wing-down { 0%,100%{transform:rotate(0deg)}  50%{transform:rotate(38deg)} }
+    @keyframes fp-hover     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
 
-    /* ─── Reveal ─── */
-    .reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
+    #flying-parrot.flying .fp-wing-t { animation: fp-wing-up   .3s ease-in-out infinite; }
+    #flying-parrot.flying .fp-wing-b { animation: fp-wing-down .3s ease-in-out infinite; }
+    #flying-parrot.perched .fp-body-g { animation: fp-hover .85s ease-in-out infinite; }
 
-    /* ─── Consultant photo ─── */
-    .consultant-photo { width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid rgba(60,182,72,.3); box-shadow:0 0 20px rgba(60,182,72,.15); flex-shrink:0; }
+    /* Respect reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      #dog-mascot    { display: none !important; }
+      #flying-parrot { display: none !important; }
+      .paw-print     { display: none !important; }
+    }
 
-    /* ─── Map ─── */
-    .map-wrap { border-radius:16px; overflow:hidden; border:1px solid #1E2D40; }
+    /* ══ SPEECH BUBBLES ══ */
+    .animal-bubble {
+      position: absolute;
+      background: #fff;
+      border: 2.5px solid #2B5F1C;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #2B5F1C;
+      font-family: 'Poppins', sans-serif;
+      white-space: nowrap;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0;
+      transition: opacity .5s ease 1.4s, transform .5s ease 1.4s;
+      pointer-events: none;
+      box-shadow: 0 4px 18px rgba(43,95,28,.18);
+      z-index: 30;
+    }
+    .animal-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 11px solid #2B5F1C;
+    }
+    .animal-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 9px solid #fff;
+      z-index: 1;
+    }
+    .section-animal.in-scene .animal-bubble {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* Bubble sotto l'animale (per animali posizionati in cima alla sezione) */
+    .animal-bubble.bubble-below {
+      bottom: auto;
+      top: calc(100% + 12px);
+      transform: translateX(-50%) translateY(-10px);
+    }
+    .animal-bubble.bubble-below::after {
+      bottom: auto;
+      top: -11px;
+      border-top: none;
+      border-bottom: 11px solid #2B5F1C;
+    }
+    .animal-bubble.bubble-below::before {
+      bottom: auto;
+      top: -8px;
+      border-top: none;
+      border-bottom: 9px solid #fff;
+    }
+    .section-animal.in-scene .animal-bubble.bubble-below {
+      transform: translateX(-50%) translateY(0);
+    }
 
-    /* ─── Paw watermark ─── */
-    .paw { opacity:.04; font-size:220px; pointer-events:none; user-select:none; line-height:1; }
+    /* ══ SECTION ANIMALS ══ */
+    .section-animal {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 20;
+      transition: transform .7s cubic-bezier(.34,1.56,.64,1), opacity .5s ease;
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,.14));
+    }
+    .animal-enter-right  { transform: translateX(200px); opacity: 0; }
+    .animal-enter-bottom { transform: translateY(130px) scale(.55); opacity: 0; }
+    .animal-enter-fly    { transform: translate(160px, -110px) rotate(32deg); opacity: 0; }
+    .animal-enter-fade   { opacity: 0; transform: scale(.75); }
+    .section-animal.in-scene { opacity: 1 !important; transform: none; }
 
-    /* ─── Since badge ─── */
-    .since-badge { background:rgba(10,15,28,.88); backdrop-filter:blur(12px); border:1.5px solid rgba(60,182,72,.35); border-radius:14px; }
+    /* Idle keyframes */
+    @keyframes sa-tail-sway   { 0%,100%{transform:rotate(0)}  50%{transform:rotate(30deg)} }
+    @keyframes sa-cat-blink   { 0%,93%{transform:scaleY(1)}   96%{transform:scaleY(.08)} 100%{transform:scaleY(1)} }
+    @keyframes sa-nose-twitch { 0%,100%{transform:scaleX(1)}  50%{transform:scaleX(1.35)} }
+    @keyframes sa-ear-sway    { 0%,100%{transform:rotate(0)}  50%{transform:rotate(-9deg)} }
+    @keyframes sa-parrot-bob  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @keyframes sa-wing-idle   { 0%,88%,100%{transform:rotate(0)} 92%{transform:rotate(-22deg)} 96%{transform:rotate(0)} }
+    @keyframes sa-body-sway   { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+    @keyframes sa-hop         { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+    @keyframes sa-tongue-wag  { 0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} }
+
+    /* Transform boxes for SVG parts */
+    .sa-tail   { transform-box:fill-box; transform-origin:0% 100%; }
+    .sa-eye    { transform-box:fill-box; transform-origin:50% 50%; }
+    .sa-nose   { transform-box:fill-box; transform-origin:50% 50%; }
+    .sa-ear-l  { transform-box:fill-box; transform-origin:50% 100%; }
+    .sa-ear-r  { transform-box:fill-box; transform-origin:50% 100%; }
+    .sa-wing-l { transform-box:fill-box; transform-origin:100% 50%; }
+    .sa-wing-r { transform-box:fill-box; transform-origin:0% 50%; }
+    .sa-head   { transform-box:fill-box; transform-origin:50% 100%; }
+    .sa-tongue { transform-box:fill-box; transform-origin:50% 0%; }
+
+    /* Idle: cat */
+    .cat-section .sa-tail  { animation: sa-tail-sway 2.2s ease-in-out infinite; }
+    .cat-section .sa-eye   { animation: sa-cat-blink 3.5s ease-in-out infinite; }
+    /* Idle: bunny */
+    .bunny-section .sa-nose  { animation: sa-nose-twitch 1.8s ease-in-out infinite; }
+    .bunny-section .sa-ear-l { animation: sa-ear-sway 3s ease-in-out infinite; }
+    /* Idle: parrot */
+    .parrot-section .sa-head   { animation: sa-parrot-bob 2s ease-in-out infinite; }
+    .parrot-section .sa-wing-l { animation: sa-wing-idle 4s ease-in-out infinite; }
+    .parrot-section .sa-wing-r { animation: sa-wing-idle 4s ease-in-out infinite reverse; }
+    /* Idle: hero dog */
+    .hero-dog .sa-tail   { animation: sa-tail-sway 1.8s ease-in-out infinite; }
+    .hero-dog .sa-tongue { animation: sa-tongue-wag 1.2s ease-in-out infinite; }
+
+    /* Hover reactions */
+    .cat-section:hover .sa-tail  { animation: sa-tail-sway .35s ease-in-out infinite; }
+    .bunny-section:hover         { animation: sa-hop .42s ease-in-out 2; }
+    .parrot-section:hover .sa-wing-l,
+    .parrot-section:hover .sa-wing-r { animation: sa-wing-flap .18s ease-in-out 4; }
+    @keyframes sa-wing-flap { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-38deg)} }
+
+    /* Click bounce */
+    @keyframes sa-click { 0%,100%{transform:scale(1)} 40%{transform:scale(1.2)} 70%{transform:scale(.90)} }
+    .section-animal.sa-clicked { animation: sa-click .48s cubic-bezier(.36,.07,.19,.97); }
+
+    /* Mobile: scale down */
+    @media (max-width: 767px) {
+      .section-animal { transform-origin: bottom right; opacity: 0; }
+      .section-animal.in-scene { opacity: 1 !important; transform: scale(.65); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .section-animal { display: none !important; }
+    }
   </style>
 </head>
 <body>
 
-<!-- ════════════════════════════════════════════
+<!-- ══════════════════════════════════════════
      TOP BAR
-════════════════════════════════════════════ -->
-<div style="background:#3CB648;" class="text-white text-xs font-semibold py-2 px-4 flex flex-wrap items-center justify-center gap-5">
-  <span>📍 Via Mascagni 65, Vomero — Napoli</span>
-  <span class="hidden sm:block opacity-50">|</span>
-  <span>Lun–Ven: 09:00–13:30 / 16:00–19:30</span>
-  <span class="hidden sm:block opacity-50">|</span>
-  <a href="tel:+390815604403" class="font-black hover:underline">☎ 081 560 4403</a>
+══════════════════════════════════════════ -->
+<div style="background:#1B4312; color:#fff;" class="text-xs font-medium py-2 px-4 flex flex-wrap items-center justify-between gap-3">
+  <span class="flex items-center gap-1.5">
+    <svg class="w-3 h-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+    Via Mascagni 65, Vomero — Napoli
+  </span>
+  <a href="tel:+390815604403" style="background:#E8A700; color:#111; font-family:'Poppins',sans-serif; font-weight:700; font-size:11px; letter-spacing:.05em; border-radius:50px; padding:5px 14px; text-transform:uppercase;">
+    ☎ 081 560 4403
+  </a>
 </div>
 
-<!-- ════════════════════════════════════════════
+
+<!-- ══════════════════════════════════════════
      NAVBAR
-════════════════════════════════════════════ -->
-<nav class="sticky top-0 z-50 nav-blur border-b border-border">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <a href="#home">
-        <div class="logo-box flex flex-col items-center leading-none">
-          <span class="text-xl font-extrabold" style="color:#3CB648;letter-spacing:-.5px;">CliVet</span>
-          <span class="text-[7.5px] font-bold tracking-widest uppercase" style="color:#3CB648;">Ambulatorio Veterinario Vomero</span>
+══════════════════════════════════════════ -->
+<nav style="background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.08);" class="sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
+        <div style="width:58px;height:58px;border-radius:50%;border:2.5px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EDF5EC;position:relative;overflow:hidden;">
+          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:13px;color:#2B5F1C;line-height:1;">CliVet</span>
+          <svg viewBox="0 0 50 55" width="16" height="18" fill="#2B5F1C" style="margin-top:2px;opacity:.8;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:#1B4312;letter-spacing:-.3px;">CliVet</div>
+          <div style="font-size:9px;font-weight:600;color:#5E7A66;letter-spacing:.1em;text-transform:uppercase;">Ambulatorio Veterinario</div>
         </div>
       </a>
+
+      <!-- Desktop links -->
       <div class="hidden md:flex items-center gap-7">
-        <a href="#chi-siamo"  class="text-sm text-muted hover:text-light transition-colors">Chi Siamo</a>
-        <a href="#servizi"    class="text-sm text-muted hover:text-light transition-colors">Servizi</a>
-        <a href="#team"       class="text-sm text-muted hover:text-light transition-colors">Team</a>
-        <a href="#consulenti" class="text-sm text-muted hover:text-light transition-colors">Consulenti</a>
-        <a href="#recensioni" class="text-sm text-muted hover:text-light transition-colors">Recensioni</a>
-        <a href="#contatti"   class="text-sm text-muted hover:text-light transition-colors">Contatti</a>
-        <a href="tel:+390815604403" class="btn-primary text-sm font-bold text-white px-5 py-2.5 flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          Prenota
+        <a href="index.html" style="font-size:14px;font-weight:500;color:#111;position:relative;padding-bottom:3px;">
+          Home
+          <span style="position:absolute;bottom:-4px;left:0;right:0;height:3px;background:#E8A700;border-radius:2px;"></span>
         </a>
+        <a href="struttura.html" style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">La Struttura</a>
+        <a href="servizi.html"   style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Servizi</a>
+        <a href="team.html"      style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Il Team</a>
+        <a href="galleria.html"  style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Galleria</a>
+        <a href="contatti.html"  style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Contatti</a>
       </div>
-      <button id="menu-btn" class="md:hidden text-muted p-2">
+
+      <a href="tel:+390815604403" class="btn-gold hidden md:inline-flex">
+        PRENOTA VISITA
+        <span class="arr"><svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-btn" class="md:hidden p-2" style="color:#5E7A66;">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="md:hidden border-t border-border bg-ink2 px-4 py-4 space-y-2">
-    <a href="#chi-siamo"  class="block text-sm text-muted hover:text-light py-2">Chi Siamo</a>
-    <a href="#servizi"    class="block text-sm text-muted hover:text-light py-2">Servizi</a>
-    <a href="#team"       class="block text-sm text-muted hover:text-light py-2">Team</a>
-    <a href="#consulenti" class="block text-sm text-muted hover:text-light py-2">Consulenti</a>
-    <a href="#recensioni" class="block text-sm text-muted hover:text-light py-2">Recensioni</a>
-    <a href="#contatti"   class="block text-sm text-muted hover:text-light py-2">Contatti</a>
-    <a href="tel:+390815604403" class="btn-primary block text-center text-sm font-bold text-white px-5 py-3 mt-2">081 560 4403</a>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" style="background:#fff;border-top:1px solid #C5DEC5;" class="md:hidden px-4 py-4 space-y-2">
+    <a href="struttura.html" class="block py-2 text-sm" style="color:#5E7A66;">La Struttura</a>
+    <a href="servizi.html"   class="block py-2 text-sm" style="color:#5E7A66;">Servizi</a>
+    <a href="team.html"      class="block py-2 text-sm" style="color:#5E7A66;">Il Team</a>
+    <a href="galleria.html"  class="block py-2 text-sm" style="color:#5E7A66;">Galleria</a>
+    <a href="contatti.html"  class="block py-2 text-sm" style="color:#5E7A66;">Contatti</a>
+    <a href="tel:+390815604403" class="btn-gold mt-3 justify-center w-full">
+      PRENOTA VISITA
+      <span class="arr"><svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+    </a>
   </div>
 </nav>
 
 
-<!-- ════════════════════════════════════════════
-     HERO  —  circular image + big serif headline
-════════════════════════════════════════════ -->
-<section id="home" class="relative min-h-[calc(100vh-74px)] flex items-center hero-bg overflow-hidden">
-  <div class="absolute inset-0 hero-grid"></div>
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="home" style="background:#EDF5EC; min-height:calc(100vh - 120px); position:relative; overflow:hidden;">
 
-  <!-- deco blobs -->
-  <div class="deco-blob w-96 h-96 bg-green/8 -top-20 -right-20"></div>
-  <div class="deco-blob w-72 h-72 bg-gold/6 bottom-10 left-0"></div>
+  <!-- Background blob top-right -->
+  <div style="position:absolute;top:-100px;right:-80px;width:700px;height:700px;background:#D5EAD5;border-radius:68% 32% 48% 52% / 42% 58% 42% 58%;pointer-events:none;z-index:0;"></div>
+  <!-- Small blob bottom-left -->
+  <div style="position:absolute;bottom:-50px;left:-60px;width:280px;height:280px;background:#DFF0DF;border-radius:50% 50% 35% 65% / 55% 45% 60% 40%;pointer-events:none;z-index:0;"></div>
 
-  <!-- paw watermark -->
-  <div class="paw absolute -bottom-8 right-8 select-none">🐾</div>
+  <!-- Paw marks scattered -->
+  <div class="paw-wm" style="top:12%;left:8%;transform:rotate(-14deg);opacity:.13;"><svg viewBox="0 0 50 55" width="42" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:5%;left:40%;transform:rotate(22deg);opacity:.10;"><svg viewBox="0 0 50 55" width="32" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="bottom:20%;left:5%;transform:rotate(-5deg);opacity:.09;"><svg viewBox="0 0 50 55" width="28" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:16%;right:6%;transform:rotate(-18deg);opacity:.09;"><svg viewBox="0 0 50 55" width="30" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="bottom:16%;right:8%;transform:rotate(12deg);opacity:.11;"><svg viewBox="0 0 50 55" width="36" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:40%;left:22%;transform:rotate(8deg);opacity:.07;"><svg viewBox="0 0 50 55" width="22" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-    <div class="flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" style="z-index:1;">
+    <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-8 py-16 lg:py-0" style="min-height:calc(100vh - 120px);">
 
-      <!-- LEFT text -->
+      <!-- LEFT: Text -->
       <div class="flex-1 text-center lg:text-left">
 
-        <div class="inline-flex items-center gap-2 bg-card border border-border rounded-full px-4 py-1.5 mb-7">
-          <span class="w-2 h-2 rounded-full bg-green" style="animation:pulse 2.5s infinite;"></span>
-          <span class="text-xs font-semibold text-muted tracking-widest uppercase">Vomero · Napoli · Dal 1990</span>
+        <!-- Gold dashes -->
+        <div class="flex gap-1.5 mb-5 justify-center lg:justify-start">
+          <span style="display:block;width:30px;height:5px;background:#E8A700;border-radius:3px;"></span>
+          <span style="display:block;width:30px;height:5px;background:#E8A700;border-radius:3px;"></span>
+          <span style="display:block;width:30px;height:5px;background:#E8A700;border-radius:3px;"></span>
         </div>
 
-        <!-- Headline stile screenshot: mix serif + sans bold -->
-        <h1 class="mb-6 leading-[1.05]">
-          <span class="block text-5xl sm:text-6xl xl:text-7xl font-black text-light">Il Meglio</span>
-          <span class="block font-serif text-5xl sm:text-6xl xl:text-7xl font-bold italic grad-green">in Veterinaria</span>
-          <span class="block text-5xl sm:text-6xl xl:text-7xl font-black text-light">a Napoli.</span>
+        <!-- Headline -->
+        <h1 style="line-height:1.06;margin-bottom:24px;">
+          <span style="display:block;font-family:'Poppins',sans-serif;font-size:clamp(42px,5.5vw,78px);font-weight:900;color:#111111;letter-spacing:-.02em;text-transform:uppercase;">CliVet</span>
+          <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(58px,8vw,112px);font-weight:900;color:#2B5F1C;letter-spacing:-.01em;line-height:.95;">Una Garanzia</span>
+          <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(36px,4.8vw,68px);font-weight:700;color:#111111;letter-spacing:0;">per i tuoi amici.</span>
         </h1>
 
-        <p class="text-lg text-muted leading-relaxed mb-5 max-w-lg mx-auto lg:mx-0">
-          Veterinari specializzati che lavorano con passione per garantire la cura delle malattie e la salute dei vostri animali domestici.
+        <p style="font-size:17px;color:#5E7A66;line-height:1.65;max-width:430px;margin:0 auto 28px;" class="lg:mx-0">
+          Siamo dedicati a fornire cure eccellenti ai tuoi animali domestici.<br>Dal 1990, al Vomero di Napoli.
         </p>
 
-        <div class="appt inline-flex items-center gap-2 bg-green/10 border border-green/35 rounded-xl px-4 py-2 mb-8">
-          <svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span class="text-sm text-green font-bold">Lo studio riceve solo su appuntamento</span>
+        <!-- Appointment notice -->
+        <div class="appt-glow inline-flex items-center gap-2 mb-7" style="background:rgba(43,95,28,.07);border:1px solid rgba(43,95,28,.22);border-radius:50px;padding:8px 18px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#2B5F1C;display:inline-block;"></span>
+          <span style="font-size:13px;color:#2B5F1C;font-weight:600;font-family:'Inter',sans-serif;">Solo su appuntamento · Lun–Ven</span>
         </div>
 
-        <!-- 2 CTA buttons come nello screenshot -->
+        <!-- CTA Buttons -->
         <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-10">
-          <a href="tel:+390815604403" class="btn-primary inline-flex items-center justify-center gap-2 text-base font-bold text-white px-8 py-4">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            Prenota Appuntamento
+          <a href="tel:+390815604403" class="btn-gold-lg">
+            PRENOTA VISITA
+            <span class="arr"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
           </a>
-          <a href="#servizi" class="btn-secondary inline-flex items-center justify-center gap-2 text-base font-semibold text-light px-8 py-4">
-            Scopri i Servizi
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          <a href="#servizi" class="btn-outline-dark" style="padding:15px 18px 15px 28px;font-size:14px;">
+            SCOPRI I SERVIZI
+            <span class="arr"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
           </a>
         </div>
 
         <!-- Mini social proof -->
         <div class="flex items-center gap-3 justify-center lg:justify-start">
-          <div class="flex -space-x-2">
-            <div class="w-9 h-9 rounded-full bg-green/20 border-2 border-ink flex items-center justify-center text-xs font-bold text-green">C</div>
-            <div class="w-9 h-9 rounded-full bg-gold/20 border-2 border-ink flex items-center justify-center text-xs font-bold text-gold">F</div>
-            <div class="w-9 h-9 rounded-full bg-green/20 border-2 border-ink flex items-center justify-center text-xs font-bold text-green">D</div>
-            <div class="w-9 h-9 rounded-full bg-gold/20 border-2 border-ink flex items-center justify-center text-xs font-bold text-gold">+7</div>
+          <div class="flex" style="gap:-8px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(43,95,28,.15);border:2.5px solid #EDF5EC;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2B5F1C;z-index:4;">C</div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(232,167,0,.18);border:2.5px solid #EDF5EC;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8B6200;margin-left:-10px;z-index:3;">F</div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(43,95,28,.15);border:2.5px solid #EDF5EC;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2B5F1C;margin-left:-10px;z-index:2;">D</div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(232,167,0,.18);border:2.5px solid #EDF5EC;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#8B6200;margin-left:-10px;z-index:1;">+7</div>
           </div>
           <div>
-            <div class="stars text-sm">★★★★★</div>
-            <p class="text-xs text-muted">10 recensioni · 100% raccomandato</p>
+            <div class="stars" style="font-size:15px;letter-spacing:1px;">★★★★★</div>
+            <p style="font-size:12px;color:#5E7A66;">10 recensioni · 100% raccomandato</p>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: grande immagine circolare con ring rotante + badge SINCE -->
-      <div class="flex-shrink-0 hidden lg:block">
-        <div class="relative" style="width:440px;height:440px;">
-          <div class="ring-spin-slow"></div>
-          <div class="ring-spin"></div>
-          <div class="circle-frame w-full h-full">
-            <img src="https://lirp.cdn-website.com/ee836177/import/base/dms3rep/multi/opt/img.MjM1MTU5NzU2-1920w.jpeg"
-                 alt="Cane con stetoscopio e gattino — CliVet Napoli"
-                 class="w-full h-full object-cover" style="object-position:center 20%;"
+      <!-- RIGHT: Photo organic frame -->
+      <div class="flex-shrink-0 flex items-center justify-center" style="position:relative;padding:40px 40px 40px 20px;">
+
+        <!-- Blob verde dietro foto — più grande e avvolgente -->
+        <div style="position:absolute;bottom:-30px;right:-10px;width:380px;height:400px;background:linear-gradient(135deg,#2B5F1C,#1B4312);border-radius:55% 45% 42% 58% / 58% 42% 58% 42%;z-index:0;pointer-events:none;opacity:.92;"></div>
+        <!-- Secondo blob più chiaro per profondità -->
+        <div style="position:absolute;top:20px;right:-20px;width:240px;height:240px;background:#3d7a28;border-radius:40% 60% 55% 45% / 50% 50% 50% 50%;z-index:0;pointer-events:none;opacity:.35;"></div>
+
+        <!-- Photo frame container -->
+        <div style="position:relative;z-index:1;width:min(420px,90vw);height:min(460px,90vw);">
+          <!-- Dashed gold ring -->
+          <div style="position:absolute;inset:-14px;border-radius:62% 38% 56% 44% / 48% 52% 48% 52%;border:2.5px dashed #E8A700;pointer-events:none;z-index:3;"></div>
+          <!-- Photo in organic frame -->
+          <div style="width:100%;height:100%;border-radius:62% 38% 56% 44% / 48% 52% 48% 52%;overflow:hidden;position:relative;z-index:2;">
+            <img src="hero-vet.png"
+                 alt="Veterinario CliVet con il suo paziente — Napoli Vomero"
+                 style="width:100%;height:100%;object-fit:cover;object-position:center 10%;filter:saturate(1.12) contrast(1.03) brightness(.98);"
                  loading="eager" />
+            <!-- Vignettura radiale: sfuma i bordi verso il verde del sito -->
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 52% 40%, transparent 48%, rgba(237,245,236,.55) 100%);pointer-events:none;z-index:1;"></div>
+            <!-- Tint verde leggero per cohesione cromatica -->
+            <div style="position:absolute;inset:0;background:rgba(43,95,28,.07);mix-blend-mode:multiply;pointer-events:none;z-index:2;"></div>
           </div>
-          <!-- Since badge angolare -->
-          <div class="since-badge absolute bottom-6 -right-6 px-5 py-3 text-center">
-            <div class="text-[10px] text-muted uppercase tracking-widest">Since</div>
-            <div class="text-4xl font-black grad-green leading-none">1990</div>
+          <!-- Since badge -->
+          <div style="position:absolute;bottom:10px;right:-28px;z-index:4;background:rgba(237,245,236,.96);backdrop-filter:blur(10px);border:1.5px solid rgba(43,95,28,.30);border-radius:14px;padding:10px 16px;text-align:center;box-shadow:0 4px 16px rgba(43,95,28,.12);">
+            <div style="font-size:9px;color:#5E7A66;text-transform:uppercase;letter-spacing:.1em;font-weight:600;">Since</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:32px;font-weight:900;color:#2B5F1C;line-height:1;">1990</div>
           </div>
-          <!-- Heart deco -->
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-3xl">💚</div>
         </div>
       </div>
 
     </div>
   </div>
+
+  <!-- Wave separator -->
+  <svg class="wave-bottom" viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:70px;display:block;margin-top:-10px;">
+    <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+  </svg>
+
+  <!-- 🐕 Hero dog (seated, tongue out) -->
+  <div id="hero-dog" class="section-animal animal-enter-right hero-dog" style="bottom:68px;right:18px;width:280px;height:290px;">
+    <span class="animal-bubble">Ciao! Benvenuto</span>
+    <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" width="280" height="290">
+      <!-- Tail -->
+      <path class="sa-tail" d="M32 78 Q8 52 18 28" stroke="#C8845A" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Body (seated, rounder) -->
+      <ellipse cx="60" cy="90" rx="32" ry="26" fill="#E8A870"/>
+      <!-- Back haunches -->
+      <ellipse cx="38" cy="100" rx="16" ry="18" fill="#D07438"/>
+      <ellipse cx="82" cy="100" rx="16" ry="18" fill="#D07438"/>
+      <!-- Front legs -->
+      <rect x="42" y="104" width="13" height="22" rx="6.5" fill="#D07438"/>
+      <rect x="65" y="104" width="13" height="22" rx="6.5" fill="#D07438"/>
+      <!-- Head -->
+      <circle cx="60" cy="62" r="26" fill="#E8A870"/>
+      <!-- Left ear -->
+      <ellipse cx="44" cy="48" rx="10" ry="15" fill="#C8845A" transform="rotate(-22 44 48)"/>
+      <!-- Right ear -->
+      <ellipse cx="76" cy="48" rx="10" ry="15" fill="#C8845A" transform="rotate(22 76 48)"/>
+      <!-- Eyebrow L -->
+      <path d="M48 54 Q52 51 56 54" stroke="#C8845A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Eyebrow R -->
+      <path d="M64 54 Q68 51 72 54" stroke="#C8845A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Eyes -->
+      <circle cx="52" cy="60" r="6" fill="#1A1A1A"/>
+      <circle cx="54" cy="58.2" r="2.2" fill="#fff"/>
+      <circle cx="68" cy="60" r="6" fill="#1A1A1A"/>
+      <circle cx="70" cy="58.2" r="2.2" fill="#fff"/>
+      <!-- Nose -->
+      <ellipse cx="60" cy="70" rx="7" ry="6" fill="#111"/>
+      <ellipse cx="58.5" cy="68.8" rx="2.6" ry="2" fill="rgba(255,255,255,.3)"/>
+      <!-- Mouth -->
+      <path d="M55 76 Q60 81 65 76" stroke="#555" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <!-- Tongue (big, juicy) -->
+      <ellipse class="sa-tongue" cx="60" cy="84" rx="7.5" ry="6.5" fill="#E86060" opacity=".95"/>
+      <path d="M55 84 Q60 90 65 84" stroke="#C84040" stroke-width="1.2" fill="none"/>
+      <!-- Collar (green + gold tag) -->
+      <rect x="43" y="83" width="34" height="9" rx="4.5" fill="#2B5F1C" opacity=".92"/>
+      <ellipse cx="60" cy="87.5" rx="5" ry="4.5" fill="#E8A700"/>
+      <!-- Paw highlights -->
+      <ellipse cx="48" cy="125" rx="6.5" ry="4" fill="#C8845A" opacity=".4"/>
+      <ellipse cx="72" cy="125" rx="6.5" ry="4" fill="#C8845A" opacity=".4"/>
+    </svg>
+  </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
+<!-- ══════════════════════════════════════════
      STATS STRIP
-════════════════════════════════════════════ -->
-<div class="stat-strip py-6">
+══════════════════════════════════════════ -->
+<div style="background:#2B5F1C;position:relative;overflow:hidden;" class="py-7">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-      <div><div class="text-3xl font-black grad-gold">35+</div><div class="text-xs text-muted mt-1 tracking-wider uppercase">Anni di attività</div></div>
-      <div><div class="text-3xl font-black grad-green">5</div><div class="text-xs text-muted mt-1 tracking-wider uppercase">Consulenti specialisti</div></div>
-      <div><div class="text-3xl font-black text-light">4</div><div class="text-xs text-muted mt-1 tracking-wider uppercase">Sale attrezzate</div></div>
-      <div><div class="text-3xl font-black grad-green">100%</div><div class="text-xs text-muted mt-1 tracking-wider uppercase">Raccomandato</div></div>
+      <div><div style="font-family:'Poppins',sans-serif;font-size:36px;font-weight:900;color:#E8A700;">35+</div><div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:.08em;">Anni di attività</div></div>
+      <div><div style="font-family:'Poppins',sans-serif;font-size:36px;font-weight:900;color:#fff;">5</div><div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:.08em;">Consulenti specialisti</div></div>
+      <div><div style="font-family:'Poppins',sans-serif;font-size:36px;font-weight:900;color:#fff;">4</div><div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:.08em;">Sale attrezzate</div></div>
+      <div><div style="font-family:'Poppins',sans-serif;font-size:36px;font-weight:900;color:#E8A700;">100%</div><div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:.08em;">Raccomandato</div></div>
     </div>
   </div>
 </div>
 
 
-<!-- ════════════════════════════════════════════
-     CHI SIAMO  —  ispirato allo "Proudly Independent" sezione dello screenshot
-     layout: immagine circolare sinistra + testo + since numero destro
-════════════════════════════════════════════ -->
-<section id="chi-siamo" class="py-28 bg-ink relative overflow-hidden">
-  <div class="deco-blob w-80 h-80 bg-green/7 -bottom-10 -right-10 absolute"></div>
+<!-- ══════════════════════════════════════════
+     CHI SIAMO — stile "Proudly Independent"
+══════════════════════════════════════════ -->
+<section id="chi-siamo" style="background:#fff;position:relative;overflow:hidden;" class="py-24 lg:py-32">
+
+  <!-- Gold dot decorations -->
+  <div style="position:absolute;top:60px;right:80px;width:12px;height:12px;border-radius:50%;background:#E8A700;opacity:.5;"></div>
+  <div style="position:absolute;top:80px;right:100px;width:8px;height:8px;border-radius:50%;background:#E8A700;opacity:.35;"></div>
+  <div style="position:absolute;top:100px;right:68px;width:6px;height:6px;border-radius:50%;background:#E8A700;opacity:.25;"></div>
+  <div style="position:absolute;bottom:80px;left:60px;width:10px;height:10px;border-radius:50%;background:#2B5F1C;opacity:.15;"></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-      <!-- Foto circolare con blob gold + seconda foto blob -->
-      <div class="reveal relative flex justify-center lg:justify-start">
-        <div class="relative">
-
-          <!-- Blob dorato decorativo dietro (come nello screenshot) -->
-          <div class="absolute -bottom-6 -right-6 w-80 h-80 rounded-full opacity-20" style="background:radial-gradient(circle,#D4A847,transparent 70%); filter:blur(30px);"></div>
-          <div class="absolute -top-4 -left-4 w-64 h-64 rounded-full opacity-10" style="background:radial-gradient(circle,#3CB648,transparent 70%); filter:blur(20px);"></div>
-
-          <!-- Immagine principale circolare — sala chirurgica (foto reale) -->
-          <div class="relative" style="width:360px;height:360px;">
-            <div class="ring-spin" style="inset:-14px;border-color:rgba(60,182,72,.18);"></div>
-            <div class="circle-frame w-full h-full">
-              <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTExMDYzMDAyMzE.jpg"
-                   alt="Il team CliVet in sala operatoria" class="w-full h-full object-cover" loading="lazy" />
-            </div>
+      <!-- Left: photo with gold blob -->
+      <div class="reveal flex justify-center lg:justify-start">
+        <div style="position:relative;width:min(400px,90vw);height:min(420px,90vw);">
+          <!-- Gold blob behind -->
+          <div style="position:absolute;top:30px;right:-20px;width:300px;height:300px;background:#E8A700;opacity:.25;border-radius:50% 50% 40% 60% / 60% 40% 50% 50%;z-index:0;pointer-events:none;"></div>
+          <!-- Circle photo -->
+          <div style="position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid rgba(43,95,28,.18);box-shadow:0 20px 60px rgba(43,95,28,.12);">
+            <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTExMDYzMDAyMzE.jpg"
+                 alt="Il team CliVet in sala operatoria"
+                 style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
           </div>
-
-          <!-- Seconda immagine sovrapposta in basso a destra — X-ray (blob) -->
-          <div class="absolute -bottom-10 -right-14 blob shadow-2xl border border-border" style="width:190px;height:190px;overflow:hidden;">
-            <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.MTAxMTczNDg3Mw.jpg"
-                 alt="Diagnostica per immagini — radiografia CliVet" class="w-full h-full object-cover" loading="lazy" />
+          <!-- Floating badge -->
+          <div style="position:absolute;bottom:20px;right:-30px;z-index:2;background:#fff;border:1px solid #C5DEC5;border-radius:14px;padding:10px 16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.08);">
+            <div style="font-size:10px;color:#5E7A66;text-transform:uppercase;letter-spacing:.1em;font-weight:600;">Fondato nel</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:900;color:#2B5F1C;line-height:1.1;">1990</div>
           </div>
-
         </div>
       </div>
 
-      <!-- Testo -->
+      <!-- Right: text -->
       <div class="reveal">
-        <div class="section-line mb-5"></div>
-        <span class="text-xs font-semibold text-green tracking-widest uppercase">La nostra storia</span>
-        <h2 class="font-serif text-4xl sm:text-5xl font-bold mt-3 mb-2 leading-tight">
-          <span class="text-light">Storicamente Indipendenti,</span><br/>
-          <span class="grad-green">Radicati al Vomero.</span>
-        </h2>
-
-        <!-- SINCE grande — stile screenshot -->
-        <div class="flex items-baseline gap-3 mb-6 mt-4">
-          <span class="text-xs text-muted uppercase tracking-widest font-semibold">Since</span>
-          <span class="text-7xl font-black grad-gold leading-none">1990</span>
+        <!-- Gold dots row -->
+        <div class="flex gap-2 mb-5">
+          <span style="width:10px;height:10px;border-radius:50%;background:#E8A700;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#E8A700;opacity:.6;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#E8A700;opacity:.3;display:inline-block;"></span>
         </div>
 
-        <p class="text-muted leading-relaxed mb-4">
+        <h2 style="font-family:'Poppins',sans-serif;font-weight:900;line-height:1.08;margin-bottom:20px;">
+          <span style="display:block;font-size:clamp(34px,4vw,52px);color:#111;">Storicamente Indipendenti.</span>
+          <span style="display:block;font-size:clamp(34px,4vw,52px);color:#2B5F1C;">Radicati al Vomero.</span>
+        </h2>
+
+        <!-- Since large number -->
+        <div class="flex items-baseline gap-3 mb-6">
+          <span style="font-size:12px;color:#5E7A66;text-transform:uppercase;letter-spacing:.1em;font-weight:600;">Since</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:72px;font-weight:900;color:#E8A700;line-height:1;">1990</span>
+        </div>
+
+        <p style="color:#5E7A66;line-height:1.7;margin-bottom:14px;">
           Quando il tuo animale è curato da veterinari che non fanno parte di una grande catena, la differenza si sente immediatamente. CliVet è un ambulatorio di famiglia che tratta ogni paziente come proprio.
         </p>
-        <p class="text-muted leading-relaxed mb-8">
-          La struttura dispone di sala visite, sala chirurgica, laboratorio analisi e sala radiologica. Aderisce al progetto sterilizzazione del Comune di Napoli e offre parcheggio in garage convenzionato.
+        <p style="color:#5E7A66;line-height:1.7;margin-bottom:28px;">
+          La struttura dispone di sala visite, sala chirurgica, laboratorio analisi e sala radiologica. Aderisce al progetto sterilizzazione del Comune di Napoli.
         </p>
 
         <div class="space-y-3 mb-8">
-          <div class="flex items-center gap-3"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-sm text-light">4 sale specializzate: visite, chirurgia, laboratorio, radiologia</span></div>
-          <div class="flex items-center gap-3"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-sm text-light">Network di 5 consulenti specialisti esterni</span></div>
-          <div class="flex items-center gap-3"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-sm text-light">Day hospital · Visite domiciliari · Anagrafe canina</span></div>
-          <div class="flex items-center gap-3"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-sm text-light">Parcheggio in garage convenzionato</span></div>
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 flex-shrink-0" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span style="font-size:14px;color:#111;">4 sale specializzate: visite, chirurgia, laboratorio, radiologia</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 flex-shrink-0" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span style="font-size:14px;color:#111;">Network di 5 consulenti specialisti esterni</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 flex-shrink-0" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span style="font-size:14px;color:#111;">Day hospital · Visite domiciliari · Anagrafe canina</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 flex-shrink-0" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span style="font-size:14px;color:#111;">Parcheggio in garage convenzionato</span>
+          </div>
         </div>
 
-        <a href="tel:+390815604403" class="btn-primary inline-flex items-center gap-2 text-sm font-bold text-white px-6 py-3">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <a href="tel:+390815604403" class="btn-gold-lg">
           081 560 4403
+          <span class="arr"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></span>
         </a>
       </div>
 
     </div>
   </div>
+
+  <!-- Wave bottom -->
+  <svg class="wave-bottom" viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:60px;margin-top:40px;">
+    <path d="M0,35 C360,70 1080,0 1440,35 L1440,70 L0,70 Z" fill="#EDF5EC"/>
+  </svg>
+
+  <!-- 🐱 Gatto arancio -->
+  <div id="cat-chisiamo" class="section-animal animal-enter-right cat-section" style="bottom:50px;right:14px;width:260px;height:260px;">
+    <svg viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg" width="260" height="260">
+      <!-- Tail (curls up and left) -->
+      <path class="sa-tail" d="M22 110 Q-8 80 10 50 Q22 30 38 40" stroke="#E06830" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Body -->
+      <ellipse cx="62" cy="94" rx="30" ry="28" fill="#F0844C"/>
+      <!-- Belly patch -->
+      <ellipse cx="62" cy="98" rx="18" ry="20" fill="#FAC59A" opacity=".7"/>
+      <!-- Head -->
+      <circle cx="62" cy="58" r="28" fill="#F0844C"/>
+      <!-- Left ear -->
+      <polygon points="38,36 44,14 58,34" fill="#F0844C"/>
+      <polygon points="41,33 45,18 56,32" fill="#FFB5A0"/>
+      <!-- Right ear -->
+      <polygon points="66,34 78,14 84,36" fill="#F0844C"/>
+      <polygon points="68,33 78,18 82,33" fill="#FFB5A0"/>
+      <!-- Eyes (green pupils) -->
+      <ellipse class="sa-eye" cx="52" cy="56" rx="7" ry="7.5" fill="#3CB648"/>
+      <ellipse cx="52" cy="56" rx="3" ry="6.5" fill="#111"/>
+      <circle cx="50.5" cy="53.5" r="1.8" fill="#fff"/>
+      <ellipse class="sa-eye" cx="72" cy="56" rx="7" ry="7.5" fill="#3CB648"/>
+      <ellipse cx="72" cy="56" rx="3" ry="6.5" fill="#111"/>
+      <circle cx="70.5" cy="53.5" r="1.8" fill="#fff"/>
+      <!-- Nose -->
+      <path d="M59 66 L62 69 L65 66 Z" fill="#E86060"/>
+      <!-- Mouth -->
+      <path d="M58 70 Q62 74 66 70" stroke="#C8845A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Whiskers left -->
+      <line x1="30" y1="62" x2="50" y2="65" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>
+      <line x1="30" y1="67" x2="50" y2="67" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>
+      <!-- Whiskers right -->
+      <line x1="74" y1="65" x2="94" y2="62" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>
+      <line x1="74" y1="67" x2="94" y2="67" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>
+      <!-- Front paws -->
+      <ellipse cx="46" cy="118" rx="12" ry="9" fill="#D07038"/>
+      <ellipse cx="78" cy="118" rx="12" ry="9" fill="#D07038"/>
+      <!-- Paw lines -->
+      <path d="M40 118 Q46 122 52 118" stroke="#C06028" stroke-width="1" fill="none"/>
+      <path d="M72 118 Q78 122 84 118" stroke="#C06028" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     GALLERY  —  griglia immagini reali del sito
-════════════════════════════════════════════ -->
-<section class="py-16 bg-ink2">
+<!-- ══════════════════════════════════════════
+     GALLERY
+══════════════════════════════════════════ -->
+<section style="background:#EDF5EC;position:relative;overflow:hidden;" class="py-16">
+
+  <!-- 🐱 Gattino curioso che sbircia dalla gallery -->
+  <div id="cat-gallery" class="section-animal animal-enter-bottom cat-section" style="bottom:0;left:20px;width:160px;height:180px;">
+    <svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg" width="160" height="180">
+      <!-- Left ear -->
+      <polygon points="22,28 28,8 42,28" fill="#F0844C"/>
+      <polygon points="25,26 28,12 40,26" fill="#FFB5A0"/>
+      <!-- Right ear -->
+      <polygon points="58,28 72,8 78,28" fill="#F0844C"/>
+      <polygon points="60,26 72,12 75,26" fill="#FFB5A0"/>
+      <!-- Head (peeking up) -->
+      <circle cx="50" cy="54" r="30" fill="#F0844C"/>
+      <!-- Belly patch -->
+      <ellipse cx="50" cy="60" rx="18" ry="20" fill="#FAC59A" opacity=".5"/>
+      <!-- Eyes (wide, curious) -->
+      <ellipse class="sa-eye" cx="38" cy="48" rx="8.5" ry="9" fill="#3CB648"/>
+      <ellipse cx="38" cy="48" rx="4" ry="8" fill="#111"/>
+      <circle cx="36" cy="45" r="2.2" fill="#fff"/>
+      <ellipse class="sa-eye" cx="62" cy="48" rx="8.5" ry="9" fill="#3CB648"/>
+      <ellipse cx="62" cy="48" rx="4" ry="8" fill="#111"/>
+      <circle cx="60" cy="45" r="2.2" fill="#fff"/>
+      <!-- Nose -->
+      <path d="M46 60 L50 64 L54 60 Z" fill="#E86060" opacity=".85"/>
+      <!-- Mouth -->
+      <path d="M44 65 Q50 70 56 65" stroke="#C8845A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Whiskers -->
+      <line x1="12" y1="56" x2="32" y2="59" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>
+      <line x1="12" y1="63" x2="32" y2="62" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>
+      <line x1="68" y1="59" x2="88" y2="56" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>
+      <line x1="68" y1="62" x2="88" y2="63" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>
+      <!-- Body just peeking -->
+      <ellipse cx="50" cy="98" rx="28" ry="22" fill="#F0844C"/>
+      <!-- Paws on ledge -->
+      <ellipse cx="30" cy="112" rx="14" ry="8" fill="#D07038"/>
+      <ellipse cx="70" cy="112" rx="14" ry="8" fill="#D07038"/>
+    </svg>
+  </div>
+
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div class="text-center mb-10 reveal">
-      <span class="text-xs font-semibold text-green tracking-widest uppercase">La struttura</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-light mt-2">CliVet in immagini</h2>
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">La struttura</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:#111;margin-top:8px;">CliVet in immagini</h2>
     </div>
 
-    <!-- Mosaic grid 2+2 con altezze miste -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
-
-      <!-- Grande sinistra -->
-      <div class="gallery-item col-span-2 row-span-2" style="height:380px;">
-        <img src="https://lirp.cdn-website.com/ee836177/import/base/dms3rep/multi/opt/img-1920w.jpeg"
-             alt="Gruppo di animali — CliVet Ambulatorio Veterinario Napoli" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
-        <div class="absolute bottom-4 left-4">
-          <span class="text-xs text-white/70 font-medium">I nostri pazienti</span>
-        </div>
+      <div class="gallery-item col-span-2 row-span-2" style="height:360px;">
+        <img src="https://lirp.cdn-website.com/ee836177/import/base/dms3rep/multi/opt/img-1920w.jpeg" alt="I nostri pazienti — CliVet" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-4"><span style="font-size:12px;color:rgba(255,255,255,.8);font-weight:500;">I nostri pazienti</span></div>
       </div>
-
-      <!-- Top destra 1 -->
-      <div class="gallery-item" style="height:183px;">
-        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTExMDYzMDAyMzE.jpg"
-             alt="Sala chirurgica CliVet" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-3"><span class="text-[10px] text-white/70">Sala chirurgica</span></div>
+      <div class="gallery-item" style="height:172px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTExMDYzMDAyMzE.jpg" alt="Sala chirurgica CliVet" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><span style="font-size:10px;color:rgba(255,255,255,.8);">Sala chirurgica</span></div>
       </div>
-
-      <!-- Top destra 2 -->
-      <div class="gallery-item" style="height:183px;">
-        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.MTAxMTczNDg3Mw.jpg"
-             alt="Diagnostica per immagini CliVet" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-3"><span class="text-[10px] text-white/70">Diagnostica</span></div>
+      <div class="gallery-item" style="height:172px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.MTAxMTczNDg3Mw.jpg" alt="Diagnostica CliVet" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><span style="font-size:10px;color:rgba(255,255,255,.8);">Diagnostica</span></div>
       </div>
-
-      <!-- Bottom destra 1 -->
-      <div class="gallery-item" style="height:183px;">
-        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTUyMTM3NDk1MQ.jpg"
-             alt="Anestesia chirurgica CliVet Napoli" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-3"><span class="text-[10px] text-white/70">Anestesia</span></div>
+      <div class="gallery-item" style="height:172px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTUyMTM3NDk1MQ.jpg" alt="Anestesia CliVet Napoli" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><span style="font-size:10px;color:rgba(255,255,255,.8);">Anestesia</span></div>
       </div>
-
-      <!-- Bottom destra 2 -->
-      <div class="gallery-item" style="height:183px; background:#1C2333; display:flex; align-items:center; justify-content:center; flex-direction:column;">
-        <img src="https://lirp.cdn-website.com/ee836177/import/base/dms3rep/multi/opt/img-297w.png"
-             alt="Cucciolo e gattino CliVet" loading="lazy"
-             style="width:100%;height:100%;object-fit:contain;padding:12px;"/>
+      <div class="gallery-item" style="height:172px;background:#D5EAD5;display:flex;align-items:center;justify-content:center;">
+        <img src="https://lirp.cdn-website.com/ee836177/import/base/dms3rep/multi/opt/img-297w.png" alt="CliVet" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:12px;" />
       </div>
-
     </div>
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
+<!-- ══════════════════════════════════════════
      SERVIZI
-════════════════════════════════════════════ -->
-<section id="servizi" class="py-28 bg-ink relative overflow-hidden">
-  <div class="deco-blob w-96 h-96 bg-green/6 -top-20 -left-20 absolute"></div>
-  <div class="paw absolute top-1/2 right-4 -translate-y-1/2">🐾</div>
+══════════════════════════════════════════ -->
+<section id="servizi" style="background:#fff;position:relative;overflow:hidden;" class="py-24">
+  <div class="paw-wm" style="top:50%;right:10px;transform:translateY(-50%) rotate(8deg);opacity:.05;"><svg viewBox="0 0 50 55" width="180" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:10%;left:2%;transform:rotate(-20deg);opacity:.04;"><svg viewBox="0 0 50 55" width="100" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="bottom:8%;left:15%;transform:rotate(15deg);opacity:.04;"><svg viewBox="0 0 50 55" width="70" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="text-center mb-16 reveal">
-      <div class="section-line mx-auto mb-4"></div>
-      <span class="text-xs font-semibold text-green tracking-widest uppercase">Cosa offriamo</span>
-      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-light mt-2 mb-4">I Nostri Servizi</h2>
-      <p class="text-muted max-w-xl mx-auto">Assistenza veterinaria completa: dall'area medica e chirurgica a quella oncologica, oftalmologica e odontoiatrica.</p>
+    <div class="text-center mb-14 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Cosa offriamo</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:#111;margin-top:8px;margin-bottom:10px;">I Nostri Servizi</h2>
+      <p style="color:#5E7A66;max-width:500px;margin:0 auto;line-height:1.6;">Assistenza veterinaria completa: dall'area medica e chirurgica a quella oncologica, oftalmologica e odontoiatrica.</p>
     </div>
 
-    <!-- Featured service cards with images (2 grandi in alto) -->
+    <!-- 2 featured photo cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 reveal">
-
-      <div class="photo-card group" style="height:280px;">
-        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.MTAxMTczNDg3Mw.jpg"
-             alt="Diagnostica per immagini — CliVet" loading="lazy" />
+      <div class="photo-card" style="height:260px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.MTAxMTczNDg3Mw.jpg" alt="Diagnostica per immagini CliVet" loading="lazy" />
         <div class="photo-card-grad"></div>
         <div class="photo-card-body">
-          <div class="inline-flex items-center gap-1.5 bg-green/25 rounded-full px-3 py-0.5 mb-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-green"></span>
-            <span class="text-xs text-green font-semibold">Diagnostica per Immagini</span>
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(43,95,28,.3);border-radius:50px;padding:3px 12px;margin-bottom:6px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#5AB548;display:inline-block;"></span>
+            <span style="font-size:11px;color:#9EE89E;font-weight:600;">Diagnostica per Immagini</span>
           </div>
-          <h3 class="text-xl font-bold text-white">Radiologia & Ecografia</h3>
-          <p class="text-sm text-white/65 mt-1">Diagnosi accurate e non invasive. Risultati immediati in struttura.</p>
+          <h3 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;color:#fff;">Radiologia &amp; Ecografia</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px;">Diagnosi accurate e non invasive. Risultati immediati in struttura.</p>
         </div>
       </div>
-
-      <div class="photo-card group" style="height:280px;">
-        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTUyMTM3NDk1MQ.jpg"
-             alt="Chirurgia veterinaria — CliVet Napoli" loading="lazy" />
+      <div class="photo-card" style="height:260px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTUyMTM3NDk1MQ.jpg" alt="Chirurgia veterinaria CliVet Napoli" loading="lazy" />
         <div class="photo-card-grad"></div>
         <div class="photo-card-body">
-          <div class="inline-flex items-center gap-1.5 bg-green/25 rounded-full px-3 py-0.5 mb-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-green"></span>
-            <span class="text-xs text-green font-semibold">Chirurgia</span>
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(43,95,28,.3);border-radius:50px;padding:3px 12px;margin-bottom:6px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#5AB548;display:inline-block;"></span>
+            <span style="font-size:11px;color:#9EE89E;font-weight:600;">Chirurgia</span>
           </div>
-          <h3 class="text-xl font-bold text-white">Sala Operatoria Attrezzata</h3>
-          <p class="text-sm text-white/65 mt-1">Interventi con anestesia, monitoraggio continuo e degenza post-op.</p>
+          <h3 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;color:#fff;">Sala Operatoria Attrezzata</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px;">Interventi con anestesia, monitoraggio continuo e degenza post-op.</p>
         </div>
       </div>
-
     </div>
 
-    <!-- Grid servizi con icone -->
+    <!-- Service grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Clinica Generale</h3>
-          <p class="text-muted text-sm leading-relaxed">Visite di routine, diagnosi e trattamento delle patologie più comuni.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Clinica Generale</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Visite di routine, diagnosi e trattamento delle patologie più comuni.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Cardiologia</h3>
-          <p class="text-muted text-sm leading-relaxed">ECG, ecocardiografia e gestione delle patologie cardiovascolari.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Cardiologia</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">ECG, ecocardiografia e gestione delle patologie cardiovascolari.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Oftalmologia</h3>
-          <p class="text-muted text-sm leading-relaxed">Cataratta, glaucoma, ulcere corneali ed elettrofisiologia retinica.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Oftalmologia</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Cataratta, glaucoma, ulcere corneali ed elettrofisiologia retinica.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Ortopedia</h3>
-          <p class="text-muted text-sm leading-relaxed">Fratture, displasie e patologie osteoarticolari con recupero funzionale.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Ortopedia</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Fratture, displasie e patologie osteoarticolari con recupero funzionale.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Profilassi & Vaccinazioni</h3>
-          <p class="text-muted text-sm leading-relaxed">Piano vaccinale personalizzato e prevenzione antiparassitaria.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Profilassi &amp; Vaccinazioni</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Piano vaccinale personalizzato e prevenzione antiparassitaria.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Day Hospital</h3>
-          <p class="text-muted text-sm leading-relaxed">Degenza pre e post-operatoria con monitoraggio costante.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Day Hospital</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Degenza pre e post-operatoria con monitoraggio costante.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Laboratorio Analisi</h3>
-          <p class="text-muted text-sm leading-relaxed">Esami clinici e prelievi con risultati rapidi direttamente in struttura.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Laboratorio Analisi</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Esami clinici e prelievi con risultati rapidi direttamente in struttura.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Anagrafe & Sterilizzazioni</h3>
-          <p class="text-muted text-sm leading-relaxed">Microchip, passaporti europei, progetto sterilizzazione Comune Napoli.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Anagrafe &amp; Sterilizzazioni</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Microchip, passaporti europei, progetto sterilizzazione Comune Napoli.</p></div>
       </div>
 
       <div class="card p-5 flex gap-4 items-start">
         <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         </div>
-        <div>
-          <h3 class="font-bold text-light mb-1">Visite Domiciliari</h3>
-          <p class="text-muted text-sm leading-relaxed">Per gli animali che non possono spostarsi: veniamo noi da loro.</p>
-        </div>
+        <div><h3 style="font-weight:700;color:#111;margin-bottom:4px;">Visite Domiciliari</h3><p style="color:#5E7A66;font-size:13px;line-height:1.6;">Per gli animali che non possono spostarsi: veniamo noi da loro.</p></div>
       </div>
 
     </div>
   </div>
+
+  <!-- 🐇 Coniglio bianco -->
+  <div id="bunny-servizi" class="section-animal animal-enter-bottom bunny-section" style="bottom:0;right:30px;width:230px;height:250px;">
+    <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" width="230" height="250">
+      <!-- Left ear -->
+      <ellipse class="sa-ear-l" cx="34" cy="30" rx="10" ry="28" fill="#F5F0EB" style="transform-origin:34px 55px;"/>
+      <ellipse cx="34" cy="28" rx="5.5" ry="22" fill="#E8B0B0" opacity=".7"/>
+      <!-- Right ear -->
+      <ellipse class="sa-ear-r" cx="66" cy="30" rx="10" ry="28" fill="#F5F0EB" style="transform-origin:66px 55px;"/>
+      <ellipse cx="66" cy="28" rx="5.5" ry="22" fill="#E8B0B0" opacity=".7"/>
+      <!-- Body -->
+      <ellipse cx="50" cy="96" rx="30" ry="28" fill="#F5F0EB"/>
+      <!-- Belly -->
+      <ellipse cx="50" cy="100" rx="18" ry="18" fill="#fff" opacity=".6"/>
+      <!-- Tail (pompon) -->
+      <circle cx="18" cy="92" r="8" fill="#fff"/>
+      <!-- Head -->
+      <circle cx="50" cy="64" r="24" fill="#F5F0EB"/>
+      <!-- Eyes (pink) -->
+      <circle cx="41" cy="62" r="5" fill="#E8A0A0"/>
+      <circle cx="41.8" cy="60.8" r="2" fill="#fff"/>
+      <circle cx="59" cy="62" r="5" fill="#E8A0A0"/>
+      <circle cx="59.8" cy="60.8" r="2" fill="#fff"/>
+      <!-- Nose (twitchy) -->
+      <path class="sa-nose" d="M47 71 L50 74 L53 71 Z" fill="#E86060" opacity=".8"/>
+      <!-- Mouth Y -->
+      <path d="M50 74 L50 78 M46 78 Q50 82 54 78" stroke="#C8A0A0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- Whiskers -->
+      <line x1="22" y1="69" x2="42" y2="72" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="22" y1="74" x2="42" y2="74" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="58" y1="72" x2="78" y2="69" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="58" y1="74" x2="78" y2="74" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <!-- Front paws -->
+      <ellipse cx="36" cy="120" rx="11" ry="8" fill="#EDE8E2"/>
+      <ellipse cx="64" cy="120" rx="11" ry="8" fill="#EDE8E2"/>
+    </svg>
+  </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     TEAM  —  layout 2 colonne con immagini circolari
-════════════════════════════════════════════ -->
-<section id="team" class="py-28 bg-ink2 relative overflow-hidden">
-  <div class="deco-blob w-72 h-72 bg-gold/6 top-0 right-0 absolute"></div>
-  <div class="paw absolute bottom-0 left-4">🐾</div>
+<!-- ══════════════════════════════════════════
+     TEAM
+══════════════════════════════════════════ -->
+<section id="team" style="background:#EDF5EC;position:relative;overflow:hidden;" class="py-24">
+  <div class="paw-wm" style="bottom:0;left:0;transform:rotate(-8deg);opacity:.06;"><svg viewBox="0 0 50 55" width="200" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:8%;right:3%;transform:rotate(18deg);opacity:.05;"><svg viewBox="0 0 50 55" width="110" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:40%;left:4%;transform:rotate(-12deg);opacity:.04;"><svg viewBox="0 0 50 55" width="80" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="text-center mb-16 reveal">
-      <div class="section-line mx-auto mb-4"></div>
-      <span class="text-xs font-semibold text-green tracking-widest uppercase">I titolari</span>
-      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-light mt-2">Il Team CliVet</h2>
+    <div class="text-center mb-14 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">I titolari</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:#111;margin-top:8px;">Il Team CliVet</h2>
     </div>
 
-    <!-- Dott. Ciarnelli — layout stile screenshot: grande immagine + testo accanto -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
-
+    <!-- Dott. Ciarnelli -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center mb-20">
       <div class="reveal flex justify-center">
-        <div class="relative" style="width:340px;height:340px;">
-          <div class="ring-spin" style="inset:-14px; border-color:rgba(60,182,72,.2);"></div>
-          <div class="absolute -bottom-4 -left-4 w-72 h-72 rounded-full opacity-15" style="background:radial-gradient(circle,#3CB648,transparent 70%);filter:blur(24px);"></div>
-          <div class="circle-frame w-full h-full" style="background:#1C2333;">
-            <div class="w-full h-full flex flex-col items-center justify-center gap-3">
-              <svg class="w-24 h-24 text-green/30" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
-              <span class="text-xs text-muted uppercase tracking-wider">Foto non disponibile</span>
-            </div>
+        <div style="position:relative;width:320px;height:320px;">
+          <div style="position:absolute;bottom:-16px;left:-16px;width:280px;height:280px;background:rgba(43,95,28,.10);border-radius:50%;z-index:0;"></div>
+          <div style="position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid rgba(43,95,28,.18);box-shadow:0 16px 50px rgba(43,95,28,.10);background:#E8F5E8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+            <svg class="w-20 h-20" style="color:rgba(43,95,28,.25);" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            <span style="font-size:11px;color:#5E7A66;text-transform:uppercase;letter-spacing:.07em;">Foto non disponibile</span>
           </div>
-          <div class="since-badge absolute -bottom-2 -right-8 px-4 py-2 text-center">
-            <div class="text-[9px] text-muted uppercase tracking-widest">Fondatore</div>
-            <div class="text-lg font-black grad-green leading-none">1990</div>
+          <div style="position:absolute;bottom:0;right:-24px;z-index:2;background:#fff;border:1px solid #C5DEC5;border-radius:12px;padding:8px 14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08);">
+            <div style="font-size:9px;color:#5E7A66;text-transform:uppercase;letter-spacing:.1em;font-weight:600;">Fondatore</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:900;color:#2B5F1C;line-height:1.1;">1990</div>
           </div>
         </div>
       </div>
-
       <div class="reveal">
-        <span class="text-xs text-green font-semibold uppercase tracking-widest">Direttore Sanitario</span>
-        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-light mt-2 mb-4">Dott. Aldo Ciarnelli</h3>
-        <p class="text-muted leading-relaxed mb-4">
-          Fondatore di CliVet nel 1990, il Dott. Ciarnelli è il punto di riferimento clinico e chirurgico della struttura. Oltre trent'anni di esperienza nel trattamento delle patologie più complesse.
-        </p>
-        <blockquote class="border-l-2 border-green pl-4 text-light/80 italic mb-6 text-sm leading-relaxed">
-          "Assolutamente il migliore, con una competenza e un'umanità incomparabili." — Claudia Giuliani
-        </blockquote>
+        <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Direttore Sanitario</span>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:900;color:#111;margin:10px 0 14px;">Dott. Aldo Ciarnelli</h3>
+        <p style="color:#5E7A66;line-height:1.7;margin-bottom:14px;">Fondatore di CliVet nel 1990, il Dott. Ciarnelli è il punto di riferimento clinico e chirurgico della struttura. Oltre trent'anni di esperienza nel trattamento delle patologie più complesse.</p>
+        <blockquote style="border-left:3px solid #E8A700;padding-left:16px;color:#444;font-style:italic;margin-bottom:18px;font-size:14px;line-height:1.65;">"Assolutamente il migliore, con una competenza e un'umanità incomparabili." — Claudia Giuliani</blockquote>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Clinica Generale</span>
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Chirurgia</span>
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Ortopedia</span>
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Oncologia</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Clinica Generale</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Chirurgia</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Ortopedia</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Oncologia</span>
         </div>
       </div>
     </div>
 
-    <!-- Dott.ssa Sarli — invertito -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
+    <!-- Dott.ssa Sarli -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
       <div class="reveal order-2 lg:order-1">
-        <span class="text-xs text-gold font-semibold uppercase tracking-widest">Medico Veterinario</span>
-        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-light mt-2 mb-4">Dott.ssa Doriana Sarli</h3>
-        <p class="text-muted leading-relaxed mb-4">
-          Specialista nella diagnostica differenziale e nella medicina interna, la Dott.ssa Sarli collabora nella gestione clinica quotidiana con rigore scientifico e attenzione umana verso ogni paziente.
-        </p>
-        <blockquote class="border-l-2 border-gold pl-4 text-light/80 italic mb-6 text-sm leading-relaxed">
-          "La Dott.ssa Sarli chiarisce subito la diagnosi con professionalità ed empatia rara." — Cucu Tete
-        </blockquote>
+        <span style="font-size:11px;font-weight:700;color:#E8A700;text-transform:uppercase;letter-spacing:.1em;">Medico Veterinario</span>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:900;color:#111;margin:10px 0 14px;">Dott.ssa Doriana Sarli</h3>
+        <p style="color:#5E7A66;line-height:1.7;margin-bottom:14px;">Specialista nella diagnostica differenziale e nella medicina interna, la Dott.ssa Sarli collabora nella gestione clinica quotidiana con rigore scientifico e attenzione umana verso ogni paziente.</p>
+        <blockquote style="border-left:3px solid #E8A700;padding-left:16px;color:#444;font-style:italic;margin-bottom:18px;font-size:14px;line-height:1.65;">"La Dott.ssa Sarli chiarisce subito la diagnosi con professionalità ed empatia rara." — Cucu Tete</blockquote>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Diagnostica</span>
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Day Hospital</span>
-          <span class="text-xs bg-ink border border-border text-muted px-3 py-1 rounded-full">Medicina Interna</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Diagnostica</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Day Hospital</span>
+          <span style="font-size:12px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:4px 12px;border-radius:50px;">Medicina Interna</span>
         </div>
       </div>
-
       <div class="reveal order-1 lg:order-2 flex justify-center">
-        <div class="relative" style="width:340px;height:340px;">
-          <div class="ring-spin" style="inset:-14px; border-color:rgba(212,168,71,.2);"></div>
-          <div class="absolute -bottom-4 -right-4 w-72 h-72 rounded-full opacity-15" style="background:radial-gradient(circle,#D4A847,transparent 70%);filter:blur(24px);"></div>
-          <div class="circle-frame w-full h-full" style="background:#1C2333; border-color:rgba(212,168,71,.25);">
-            <div class="w-full h-full flex flex-col items-center justify-center gap-3">
-              <svg class="w-24 h-24 text-gold/30" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
-              <span class="text-xs text-muted uppercase tracking-wider">Foto non disponibile</span>
-            </div>
+        <div style="position:relative;width:320px;height:320px;">
+          <div style="position:absolute;bottom:-16px;right:-16px;width:280px;height:280px;background:rgba(232,167,0,.10);border-radius:50%;z-index:0;"></div>
+          <div style="position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid rgba(232,167,0,.28);box-shadow:0 16px 50px rgba(232,167,0,.08);background:#FFF8E6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+            <svg class="w-20 h-20" style="color:rgba(232,167,0,.30);" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            <span style="font-size:11px;color:#5E7A66;text-transform:uppercase;letter-spacing:.07em;">Foto non disponibile</span>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
+  <!-- 🐕🐱 Duo Team -->
+  <div id="duo-team" class="section-animal animal-enter-fade" style="bottom:20px;left:50%;margin-left:-130px;width:260px;height:160px;">
+    <svg viewBox="0 0 130 90" xmlns="http://www.w3.org/2000/svg" width="260" height="160">
+      <!-- Dog (left) -->
+      <ellipse cx="38" cy="62" rx="22" ry="16" fill="#E8A870"/>
+      <circle cx="54" cy="48" r="16" fill="#E8A870"/>
+      <ellipse cx="46" cy="40" rx="7" ry="10" fill="#C8845A" transform="rotate(-18 46 40)"/>
+      <ellipse cx="62" cy="38" rx="6" ry="9" fill="#C8845A" transform="rotate(14 62 38)"/>
+      <circle cx="57" cy="46" r="3.5" fill="#1A1A1A"/>
+      <circle cx="58" cy="44.8" r="1.2" fill="#fff"/>
+      <ellipse cx="63" cy="52" rx="4" ry="3.5" fill="#111"/>
+      <ellipse cx="57" cy="58" rx="3" ry="2.5" fill="#E86060" opacity=".9"/>
+      <rect x="44" y="56" width="20" height="5" rx="2.5" fill="#2B5F1C" opacity=".85"/>
+      <!-- Dog legs -->
+      <rect x="22" y="72" width="8" height="14" rx="4" fill="#D07438"/>
+      <rect x="32" y="72" width="8" height="14" rx="4" fill="#D07438"/>
+      <rect x="44" y="72" width="8" height="14" rx="4" fill="#D07438"/>
+      <rect x="54" y="72" width="8" height="14" rx="4" fill="#D07438"/>
+
+      <!-- Cat (right) -->
+      <ellipse cx="96" cy="66" rx="20" ry="17" fill="#F0844C"/>
+      <circle cx="96" cy="50" r="18" fill="#F0844C"/>
+      <polygon points="83,36 88,20 98,36" fill="#F0844C"/>
+      <polygon points="85,34 88,22 97,34" fill="#FFB5A0"/>
+      <polygon points="94,36 104,20 109,36" fill="#F0844C"/>
+      <polygon points="95,34 104,22 107,34" fill="#FFB5A0"/>
+      <ellipse cx="90" cy="48" rx="5" ry="5.5" fill="#3CB648"/>
+      <ellipse cx="90" cy="48" rx="2.2" ry="4.8" fill="#111"/>
+      <circle cx="89" cy="46" r="1.3" fill="#fff"/>
+      <ellipse cx="102" cy="48" rx="5" ry="5.5" fill="#3CB648"/>
+      <ellipse cx="102" cy="48" rx="2.2" ry="4.8" fill="#111"/>
+      <circle cx="101" cy="46" r="1.3" fill="#fff"/>
+      <path d="M93 57 L96 60 L99 57 Z" fill="#E86060" opacity=".8"/>
+      <!-- Cat paws -->
+      <ellipse cx="84" cy="80" rx="9" ry="7" fill="#D07038"/>
+      <ellipse cx="108" cy="80" rx="9" ry="7" fill="#D07038"/>
+    </svg>
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     CONSULENTI  —  con foto reali circolari
-════════════════════════════════════════════ -->
-<section id="consulenti" class="py-28 bg-ink relative overflow-hidden">
-  <div class="deco-blob w-80 h-80 bg-green/6 bottom-0 right-0 absolute"></div>
+<!-- ══════════════════════════════════════════
+     CONSULENTI
+══════════════════════════════════════════ -->
+<section id="consulenti" style="background:#fff;position:relative;overflow:hidden;" class="py-24">
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="text-center mb-16 reveal">
-      <div class="section-line mx-auto mb-4"></div>
-      <span class="text-xs font-semibold text-green tracking-widest uppercase">Specializzazioni avanzate</span>
-      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-light mt-2 mb-4">I Consulenti Esterni</h2>
-      <p class="text-muted max-w-xl mx-auto">Un network di eccellenza formato ai migliori istituti italiani e internazionali.</p>
+    <div class="text-center mb-14 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Specializzazioni avanzate</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:#111;margin-top:8px;margin-bottom:10px;">I Consulenti Esterni</h2>
+      <p style="color:#5E7A66;max-width:500px;margin:0 auto;">Un network di eccellenza formato ai migliori istituti italiani e internazionali.</p>
     </div>
 
-    <!-- Consulente highlight: Fortunata Farina + Alessandra Guerriero (con foto) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-
-      <!-- Farina — card con foto circolare prominente -->
-      <div class="card p-8 reveal">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- Farina -->
+      <div class="card p-7 reveal">
         <div class="flex items-start gap-5 mb-5">
-          <div class="relative flex-shrink-0">
-            <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/FORTUNATA+FARINA-495h.JPG"
-                 alt="Dott.ssa Fortunata Farina — Cardiologa CliVet"
-                 class="consultant-photo" loading="lazy" />
-            <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green flex items-center justify-center">
+          <div style="position:relative;flex-shrink:0;">
+            <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/FORTUNATA+FARINA-495h.JPG" alt="Dott.ssa Fortunata Farina" class="consultant-photo" loading="lazy" />
+            <div style="position:absolute;bottom:-2px;right:-2px;width:22px;height:22px;border-radius:50%;background:#2B5F1C;display:flex;align-items:center;justify-content:center;">
               <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             </div>
           </div>
           <div>
-            <h3 class="font-bold text-light text-lg">Dott.ssa Fortunata Farina</h3>
-            <p class="text-green text-sm font-semibold mt-0.5">Cardiologia · Ecocardiografia</p>
-            <div class="flex items-center gap-1 mt-1">
-              <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
-              <span class="text-xs text-muted">Università Federico II, Napoli</span>
-            </div>
+            <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#111;font-size:16px;">Dott.ssa Fortunata Farina</h3>
+            <p style="color:#2B5F1C;font-size:13px;font-weight:600;margin-top:2px;">Cardiologia · Ecocardiografia</p>
+            <p style="font-size:12px;color:#5E7A66;margin-top:2px;">Università Federico II, Napoli</p>
           </div>
         </div>
-        <p class="text-muted text-sm leading-relaxed mb-4">
-          Laureata con lode (1994). Master II livello in Cardiologia all'Università di Torino (2004). Consulente specialista dal 1995, dedicata esclusivamente a medicina interna e cardiologia. Esaminatrice ufficiale per cardiopatie congenite FSA.
-        </p>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Laureata con lode (1994). Master II livello in Cardiologia all'Università di Torino (2004). Consulente specialista dal 1995. Esaminatrice ufficiale per cardiopatie congenite FSA.</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">ECG</span>
-          <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">Ecocardiografia</span>
-          <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">Cardiopatie FSA</span>
+          <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">ECG</span>
+          <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">Ecocardiografia</span>
+          <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">Cardiopatie FSA</span>
         </div>
       </div>
 
-      <!-- Guerriero — con foto (indiretta oftalmoscopica) -->
-      <div class="card p-8 reveal">
+      <!-- Guerriero -->
+      <div class="card p-7 reveal">
         <div class="flex items-start gap-5 mb-5">
-          <div class="relative flex-shrink-0">
-            <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/img+%282%29-464h.jpeg"
-                 alt="Dott.ssa Alessandra Guerriero — Oftalmologo CliVet"
-                 class="consultant-photo" loading="lazy" />
-            <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green flex items-center justify-center">
+          <div style="position:relative;flex-shrink:0;">
+            <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/img+%282%29-464h.jpeg" alt="Dott.ssa Alessandra Guerriero" class="consultant-photo" loading="lazy" />
+            <div style="position:absolute;bottom:-2px;right:-2px;width:22px;height:22px;border-radius:50%;background:#2B5F1C;display:flex;align-items:center;justify-content:center;">
               <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             </div>
           </div>
           <div>
-            <h3 class="font-bold text-light text-lg">Dott.ssa Alessandra Guerriero</h3>
-            <p class="text-green text-sm font-semibold mt-0.5">Oftalmologia · Elettrofisiologia Retinica</p>
-            <div class="flex items-center gap-1 mt-1">
-              <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
-              <span class="text-xs text-muted">Summa Cum Laude — Federico II, 1998</span>
-            </div>
+            <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#111;font-size:16px;">Dott.ssa Alessandra Guerriero</h3>
+            <p style="color:#2B5F1C;font-size:13px;font-weight:600;margin-top:2px;">Oftalmologia · Elettrofisiologia Retinica</p>
+            <p style="font-size:12px;color:#5E7A66;margin-top:2px;">Summa Cum Laude — Federico II, 1998</p>
           </div>
         </div>
-        <p class="text-muted text-sm leading-relaxed mb-4">
-          Externship al Camelot Hospital di Fort Lauderdale (1998–1999). Socio SOVI dal 1999, Past President Delegazione Campania SCIVAC. Specialista in patologie oculari e elettrofisiologia retinica.
-        </p>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Externship al Camelot Hospital di Fort Lauderdale (1998–1999). Socio SOVI dal 1999, Past President Delegazione Campania SCIVAC. Specialista in patologie oculari.</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">Cataratta</span>
-          <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">Glaucoma</span>
-          <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">ERG Retinico</span>
+          <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">Cataratta</span>
+          <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">Glaucoma</span>
+          <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">ERG Retinico</span>
         </div>
       </div>
-
     </div>
 
-    <!-- Altri 3 consulenti in grid 3 col: Fusco + D'Ovidio + Siani -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-
       <!-- Fusco -->
       <div class="card p-6 reveal">
         <div class="flex items-center gap-3 mb-4">
-          <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/img+%283%29-464h.jpeg"
-               alt="Dott.ssa Anna Fusco — Gastroenterologa"
-               class="w-16 h-16 rounded-full object-cover border-2 border-green/25 flex-shrink-0" loading="lazy" />
+          <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/img+%283%29-464h.jpeg" alt="Dott.ssa Anna Fusco" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #C5DEC5;flex-shrink:0;" loading="lazy" />
           <div>
-            <h3 class="font-bold text-light text-sm">Dott.ssa Anna Fusco</h3>
-            <p class="text-green text-xs font-semibold mt-0.5">Endoscopia · Gastroenterologia</p>
+            <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#111;font-size:14px;">Dott.ssa Anna Fusco</h3>
+            <p style="color:#2B5F1C;font-size:12px;font-weight:600;">Endoscopia · Gastroenterologia</p>
           </div>
         </div>
-        <p class="text-muted text-xs leading-relaxed">
-          Laureata con lode (Federico II, 2005). Specializzazione endoscopia rigida e flessibile (Salò) e gastroenterologia all'Università di Perugia.
-        </p>
+        <p style="color:#5E7A66;font-size:12px;line-height:1.6;">Laureata con lode (Federico II, 2005). Specializzazione endoscopia rigida e flessibile (Salò) e gastroenterologia all'Università di Perugia.</p>
       </div>
 
       <!-- D'Ovidio -->
       <div class="card p-6 reveal">
         <div class="flex items-center gap-3 mb-4">
-          <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/img+%284%29-464h.jpeg"
-               alt="Dott. Dario D'Ovidio — Animali esotici"
-               class="w-16 h-16 rounded-full object-cover border-2 border-green/25 flex-shrink-0" loading="lazy" />
+          <img src="https://lirp.cdn-website.com/ee836177/dms3rep/multi/opt/img+%284%29-464h.jpeg" alt="Dott. Dario D'Ovidio" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #C5DEC5;flex-shrink:0;" loading="lazy" />
           <div>
-            <h3 class="font-bold text-light text-sm">Dott. Dario D'Ovidio</h3>
-            <p class="text-green text-xs font-semibold mt-0.5">Esotici · Piccoli Mammiferi</p>
+            <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#111;font-size:14px;">Dott. Dario D'Ovidio</h3>
+            <p style="color:#2B5F1C;font-size:12px;font-weight:600;">Esotici · Piccoli Mammiferi</p>
           </div>
         </div>
-        <p class="text-muted text-xs leading-relaxed">
-          Diplomato ECZM Small Mammal (2014). Dottore di Ricerca, professore a contratto Univ. Napoli e Parma. Patologia aviare, coniglio e selvatici.
-        </p>
+        <p style="color:#5E7A66;font-size:12px;line-height:1.6;">Diplomato ECZM Small Mammal (2014). Dottore di Ricerca, professore a contratto Univ. Napoli e Parma. Patologia aviare, coniglio e selvatici.</p>
       </div>
 
-      <!-- Siani (no photo) -->
+      <!-- Siani -->
       <div class="card p-6 reveal">
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-16 h-16 rounded-full bg-ink2 border-2 border-green/20 flex items-center justify-center flex-shrink-0">
-            <span class="text-xl font-black text-green/40">G</span>
+          <div style="width:60px;height:60px;border-radius:50%;background:#EDF5EC;border:2px solid #C5DEC5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span style="font-size:22px;font-weight:900;color:rgba(43,95,28,.35);">G</span>
           </div>
           <div>
-            <h3 class="font-bold text-light text-sm">Dott. Gerardo Siani</h3>
-            <p class="text-green text-xs font-semibold mt-0.5">Nutrizione · Anestesiologia</p>
+            <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#111;font-size:14px;">Dott. Gerardo Siani</h3>
+            <p style="color:#2B5F1C;font-size:12px;font-weight:600;">Nutrizione · Anestesiologia</p>
           </div>
         </div>
-        <p class="text-muted text-xs leading-relaxed">
-          ERASMUS UAB Barcellona + Royal Veterinary College Londra. Specializzato in nutrizione clinica e anestesia TIVA.
-        </p>
+        <p style="color:#5E7A66;font-size:12px;line-height:1.6;">ERASMUS UAB Barcellona + Royal Veterinary College Londra. Specializzato in nutrizione clinica e anestesia TIVA.</p>
       </div>
-
     </div>
-
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     SOCIAL PROOF  —  con stile card organico
-════════════════════════════════════════════ -->
-<section id="recensioni" class="py-28 bg-ink2 relative overflow-hidden">
-  <div class="paw absolute top-10 right-8">🐾</div>
+<!-- ══════════════════════════════════════════
+     RECENSIONI
+══════════════════════════════════════════ -->
+<section id="recensioni" style="background:#EDF5EC;position:relative;" class="py-24">
+  <div class="paw-wm" style="top:10px;left:10px;transform:rotate(-6deg);opacity:.06;"><svg viewBox="0 0 50 55" width="160" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="bottom:5%;right:5%;transform:rotate(14deg);opacity:.05;"><svg viewBox="0 0 50 55" width="120" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:45%;left:2%;transform:rotate(-18deg);opacity:.04;"><svg viewBox="0 0 50 55" width="75" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+
+  <!-- 🦜 Pappagallo -->
+  <div id="parrot-rec" class="section-animal animal-enter-fly parrot-section" style="top:18px;right:18px;width:220px;height:270px;">
+    <span class="animal-bubble bubble-below">★★★★★ 5.0 Google!</span>
+    <svg viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg" width="220" height="270">
+      <!-- Wing left (behind body) -->
+      <path class="sa-wing-l" d="M20 55 Q2 40 8 20 Q18 50 28 52 Z" fill="#1B4A12" opacity=".9"/>
+      <!-- Wing right (behind body) -->
+      <path class="sa-wing-r" d="M70 55 Q88 40 82 20 Q72 50 62 52 Z" fill="#1B4A12" opacity=".9"/>
+      <!-- Body -->
+      <ellipse cx="45" cy="72" rx="22" ry="28" fill="#2B5F1C"/>
+      <!-- Chest (yellow-green) -->
+      <ellipse cx="45" cy="78" rx="14" ry="20" fill="#8BC34A" opacity=".8"/>
+      <!-- Tail feathers -->
+      <path d="M34 96 Q30 115 28 118" stroke="#1B4A12" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M45 98 Q45 118 44 122" stroke="#2B5F1C" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M56 96 Q60 115 62 118" stroke="#1B4A12" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Head -->
+      <g class="sa-head">
+        <circle cx="45" cy="42" r="20" fill="#3CB648"/>
+        <!-- Cheek patches (yellow) -->
+        <circle cx="32" cy="46" r="7" fill="#E8C840" opacity=".75"/>
+        <circle cx="58" cy="46" r="7" fill="#E8C840" opacity=".75"/>
+        <!-- Eyes -->
+        <circle cx="37" cy="38" r="6" fill="#fff"/>
+        <circle cx="37" cy="38" r="3.5" fill="#111"/>
+        <circle cx="36" cy="36.5" r="1.5" fill="#fff"/>
+        <circle cx="53" cy="38" r="6" fill="#fff"/>
+        <circle cx="53" cy="38" r="3.5" fill="#111"/>
+        <circle cx="52" cy="36.5" r="1.5" fill="#fff"/>
+        <!-- Beak (curved gold) -->
+        <path d="M39 50 Q45 60 51 50 Q48 56 45 57 Q42 56 39 50 Z" fill="#E8C840"/>
+        <path d="M39 50 Q45 47 51 50" stroke="#C8A030" stroke-width="1.2" fill="none"/>
+      </g>
+      <!-- Perch feet -->
+      <path d="M38 98 L32 108 M38 98 L38 110 M38 98 L44 108" stroke="#8B6914" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M52 98 L46 108 M52 98 L52 110 M52 98 L58 108" stroke="#8B6914" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="text-center mb-16 reveal">
-      <div class="section-line mx-auto mb-4"></div>
-      <span class="text-xs font-semibold text-green tracking-widest uppercase">Social proof</span>
-      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-light mt-2 mb-4">Cosa Dicono di Noi</h2>
-      <p class="text-muted max-w-xl mx-auto">35 anni di cura, raccontati da chi ha vissuto l'esperienza CliVet.</p>
+    <div class="text-center mb-14 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Social proof</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:#111;margin-top:8px;margin-bottom:10px;">Cosa Dicono di Noi</h2>
+      <p style="color:#5E7A66;max-width:500px;margin:0 auto;">35 anni di cura, raccontati da chi ha vissuto l'esperienza CliVet.</p>
     </div>
 
-    <!-- Rating badges row -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12 reveal">
-      <div class="card p-6 text-center border-green/20">
-        <div class="text-6xl font-black grad-green mb-1">5.0</div>
-        <div class="stars text-2xl mb-2">★★★★★</div>
-        <div class="text-sm text-muted">10 recensioni · Google</div>
+    <!-- Rating badges -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10 reveal">
+      <div class="card p-6 text-center" style="border-color:rgba(43,95,28,.25);">
+        <div style="font-family:'Poppins',sans-serif;font-size:56px;font-weight:900;color:#2B5F1C;line-height:1.1;">5.0</div>
+        <div class="stars" style="font-size:22px;margin:6px 0;">★★★★★</div>
+        <div style="font-size:13px;color:#5E7A66;">10 recensioni · Google</div>
       </div>
-      <div class="card p-6 text-center border-gold/20">
-        <div class="text-6xl font-black grad-gold mb-1">98%</div>
-        <div class="text-sm text-muted mb-1">raccomandato</div>
-        <div class="text-xs text-muted">34 valutazioni Facebook</div>
+      <div class="card p-6 text-center" style="border-color:rgba(232,167,0,.3);">
+        <div style="font-family:'Poppins',sans-serif;font-size:56px;font-weight:900;color:#E8A700;line-height:1.1;">98%</div>
+        <div style="font-size:13px;color:#5E7A66;margin-top:6px;">Raccomandato</div>
+        <div style="font-size:12px;color:#5E7A66;margin-top:2px;">34 valutazioni Facebook</div>
       </div>
       <div class="card p-6 text-center">
-        <div class="text-6xl font-black text-light mb-1">100%</div>
-        <div class="text-sm text-muted mb-1">nessuna recensione negativa</div>
-        <div class="platform-tag mx-auto">
-          <svg class="w-3 h-3 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div style="font-family:'Poppins',sans-serif;font-size:56px;font-weight:900;color:#111;line-height:1.1;">100%</div>
+        <div style="font-size:13px;color:#5E7A66;margin-top:6px;">Nessuna recensione negativa</div>
+        <div class="platform-tag mx-auto mt-2" style="width:fit-content;">
+          <svg class="w-3 h-3" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           Verificato
         </div>
       </div>
     </div>
 
-    <!-- Recensioni reali -->
+    <!-- Reviews -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
 
       <div class="review-card">
         <div class="flex items-start justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-green/20 border border-green/30 flex items-center justify-center font-bold text-green text-sm flex-shrink-0">C</div>
-            <div><div class="font-semibold text-light text-sm">Claudia Giuliani</div><div class="text-xs text-muted">Nov 2022</div></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(43,95,28,.12);border:1px solid rgba(43,95,28,.20);display:flex;align-items:center;justify-content:center;font-weight:700;color:#2B5F1C;font-size:13px;flex-shrink:0;">C</div>
+            <div><div style="font-weight:600;color:#111;font-size:14px;">Claudia Giuliani</div><div style="font-size:11px;color:#5E7A66;">Nov 2022</div></div>
           </div>
-          <div class="stars text-sm">★★★★★</div>
+          <div class="stars" style="font-size:13px;">★★★★★</div>
         </div>
-        <p class="text-muted text-sm leading-relaxed">"Di stelle ve ne darei almeno 3.000. Assolutamente fantastici, umani, competenti. Il Dott. Ciarnelli è il migliore, con una competenza e un'umanità incomparabili."</p>
-        <div class="mt-3 platform-tag">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-          Google
-        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">"Di stelle ve ne darei almeno 3.000. Assolutamente fantastici, umani, competenti. Il Dott. Ciarnelli è il migliore, con una competenza e un'umanità incomparabili."</p>
+        <div class="mt-3 platform-tag">Google</div>
       </div>
 
       <div class="review-card">
         <div class="flex items-start justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center font-bold text-gold text-sm flex-shrink-0">T</div>
-            <div><div class="font-semibold text-light text-sm">Cucu Tete</div><div class="text-xs text-muted">Feb 2022</div></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(232,167,0,.12);border:1px solid rgba(232,167,0,.25);display:flex;align-items:center;justify-content:center;font-weight:700;color:#8B6200;font-size:13px;flex-shrink:0;">T</div>
+            <div><div style="font-weight:600;color:#111;font-size:14px;">Cucu Tete</div><div style="font-size:11px;color:#5E7A66;">Feb 2022</div></div>
           </div>
-          <div class="stars text-sm">★★★★★</div>
+          <div class="stars" style="font-size:13px;">★★★★★</div>
         </div>
-        <p class="text-muted text-sm leading-relaxed">"Il top delle cliniche veterinarie a Napoli. Gli unici veri veterinari di cui ci si può fidare al 100%. La Dott.ssa Sarli chiarisce subito la diagnosi, il Dott. Ciarnelli è il migliore in chirurgia."</p>
-        <div class="mt-3 platform-tag">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-          Google
-        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">"Il top delle cliniche veterinarie a Napoli. Gli unici veri veterinari di cui ci si può fidare al 100%. La Dott.ssa Sarli chiarisce subito la diagnosi."</p>
+        <div class="mt-3 platform-tag">Google</div>
       </div>
 
       <div class="review-card">
         <div class="flex items-start justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-green/20 border border-green/30 flex items-center justify-center font-bold text-green text-sm flex-shrink-0">F</div>
-            <div><div class="font-semibold text-light text-sm">Fabiana Masiello</div><div class="text-xs text-muted">Set 2022</div></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(43,95,28,.12);border:1px solid rgba(43,95,28,.20);display:flex;align-items:center;justify-content:center;font-weight:700;color:#2B5F1C;font-size:13px;flex-shrink:0;">F</div>
+            <div><div style="font-weight:600;color:#111;font-size:14px;">Fabiana Masiello</div><div style="font-size:11px;color:#5E7A66;">Set 2022</div></div>
           </div>
-          <div class="stars text-sm">★★★★★</div>
+          <div class="stars" style="font-size:13px;">★★★★★</div>
         </div>
-        <p class="text-muted text-sm leading-relaxed">"I migliori veterinari da quando ho la mia cucciola (15 anni). Ho cambiato tanti ambulatori ma questo non lo cambio più. Professionisti eccellenti con un cuore enorme."</p>
-        <div class="mt-3 platform-tag">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-          Google
-        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">"I migliori veterinari da quando ho la mia cucciola (15 anni). Ho cambiato tanti ambulatori ma questo non lo cambio più. Professionisti eccellenti con un cuore enorme."</p>
+        <div class="mt-3 platform-tag">Google</div>
       </div>
 
       <div class="review-card">
         <div class="flex items-start justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center font-bold text-gold text-sm flex-shrink-0">D</div>
-            <div><div class="font-semibold text-light text-sm">Duilio Verardi</div><div class="text-xs text-muted">Set 2020</div></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(232,167,0,.12);border:1px solid rgba(232,167,0,.25);display:flex;align-items:center;justify-content:center;font-weight:700;color:#8B6200;font-size:13px;flex-shrink:0;">D</div>
+            <div><div style="font-weight:600;color:#111;font-size:14px;">Duilio Verardi</div><div style="font-size:11px;color:#5E7A66;">Set 2020</div></div>
           </div>
-          <div class="stars text-sm">★★★★★</div>
+          <div class="stars" style="font-size:13px;">★★★★★</div>
         </div>
-        <p class="text-muted text-sm leading-relaxed">"Veterinari molto preparati, sempre gentili ed empatici. Il personale è disponibile e affidabile, si preoccupa genuinamente del benessere degli animali."</p>
-        <div class="mt-3 platform-tag">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-          Google
-        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">"Veterinari molto preparati, sempre gentili ed empatici. Il personale è disponibile e affidabile, si preoccupa genuinamente del benessere degli animali."</p>
+        <div class="mt-3 platform-tag">Google</div>
       </div>
 
       <div class="review-card">
         <div class="flex items-start justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-green/20 border border-green/30 flex items-center justify-center font-bold text-green text-sm flex-shrink-0">A</div>
-            <div><div class="font-semibold text-light text-sm">Alexondr</div><div class="text-xs text-muted">Ott 2022</div></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(43,95,28,.12);border:1px solid rgba(43,95,28,.20);display:flex;align-items:center;justify-content:center;font-weight:700;color:#2B5F1C;font-size:13px;flex-shrink:0;">A</div>
+            <div><div style="font-weight:600;color:#111;font-size:14px;">Alexondr</div><div style="font-size:11px;color:#5E7A66;">Ott 2022</div></div>
           </div>
-          <div class="stars text-sm">★★★★★</div>
+          <div class="stars" style="font-size:13px;">★★★★★</div>
         </div>
-        <p class="text-muted text-sm leading-relaxed">"Ho avuto modo di conoscere un vero Luminare della Medicina Veterinaria. La migliore clinica di Napoli. Professionalità e umanità al massimo livello."</p>
-        <div class="mt-3 platform-tag">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-          Google
-        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">"Ho avuto modo di conoscere un vero Luminare della Medicina Veterinaria. La migliore clinica di Napoli. Professionalità e umanità al massimo livello."</p>
+        <div class="mt-3 platform-tag">Google</div>
       </div>
 
       <div class="review-card">
         <div class="flex items-start justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center font-bold text-gold text-sm flex-shrink-0">R</div>
-            <div><div class="font-semibold text-light text-sm">Raffaella Caianiello</div><div class="text-xs text-muted">Mar 2022</div></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(232,167,0,.12);border:1px solid rgba(232,167,0,.25);display:flex;align-items:center;justify-content:center;font-weight:700;color:#8B6200;font-size:13px;flex-shrink:0;">R</div>
+            <div><div style="font-weight:600;color:#111;font-size:14px;">Raffaella Caianiello</div><div style="font-size:11px;color:#5E7A66;">Mar 2022</div></div>
           </div>
-          <div class="stars text-sm">★★★★★</div>
+          <div class="stars" style="font-size:13px;">★★★★★</div>
         </div>
-        <p class="text-muted text-sm leading-relaxed">"Ambulatorio pulito ed ordinato, personale molto cordiale ed affidabile. Il Dott. Ciarnelli è sempre attento e premuroso. Consiglio vivamente a tutti."</p>
-        <div class="mt-3 platform-tag">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-          Google
-        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">"Ambulatorio pulito ed ordinato, personale molto cordiale ed affidabile. Il Dott. Ciarnelli è sempre attento e premuroso. Consiglio vivamente a tutti."</p>
+        <div class="mt-3 platform-tag">Google</div>
       </div>
 
     </div>
-
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
+<!-- ══════════════════════════════════════════
      CONTATTI
-════════════════════════════════════════════ -->
-<section id="contatti" class="py-28 bg-ink relative overflow-hidden">
-  <div class="deco-blob w-96 h-96 bg-green/6 -top-10 -left-10 absolute"></div>
+══════════════════════════════════════════ -->
+<section id="contatti" style="background:#fff;position:relative;" class="py-24">
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="text-center mb-14 reveal">
-      <div class="section-line mx-auto mb-4"></div>
-      <span class="text-xs font-semibold text-green tracking-widest uppercase">Dove siamo</span>
-      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-light mt-2">Vieni a Trovarci</h2>
+    <div class="text-center mb-12 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Dove siamo</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:#111;margin-top:8px;">Vieni a Trovarci</h2>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
 
       <div class="lg:col-span-2 space-y-4 reveal">
 
-        <a href="tel:+390815604403" class="block card p-5 hover:border-green/40 group">
-          <div class="flex items-center gap-4">
-            <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            </div>
-            <div>
-              <p class="text-xs text-muted uppercase tracking-wider mb-0.5">Prenota adesso</p>
-              <p class="text-2xl font-black text-light group-hover:text-green transition-colors">081 560 4403</p>
-              <p class="text-xs text-muted mt-0.5">Solo su appuntamento</p>
-            </div>
+        <a href="tel:+390815604403" class="card p-5 flex items-center gap-4 hover:border-green-400 group" style="display:flex;">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <p style="font-size:11px;color:#5E7A66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">Prenota adesso</p>
+            <p style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:900;color:#111;">081 560 4403</p>
+            <p style="font-size:12px;color:#5E7A66;">Solo su appuntamento</p>
           </div>
         </a>
 
-        <a href="mailto:clivetvom@gmail.com" class="block card p-5 hover:border-green/40 group">
-          <div class="flex items-center gap-4">
-            <div class="icon-bg w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <div>
-              <p class="text-xs text-muted uppercase tracking-wider mb-0.5">Email</p>
-              <p class="text-sm font-semibold text-light group-hover:text-green transition-colors">clivetvom@gmail.com</p>
-            </div>
+        <a href="mailto:clivetvom@gmail.com" class="card p-5 flex items-center gap-4" style="display:flex;">
+          <div class="icon-bg w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <p style="font-size:11px;color:#5E7A66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">Email</p>
+            <p style="font-weight:600;color:#111;font-size:14px;">clivetvom@gmail.com</p>
           </div>
         </a>
 
-        <div class="card p-5">
-          <div class="flex items-start gap-4">
-            <div class="icon-bg w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <div>
-              <p class="text-xs text-muted uppercase tracking-wider mb-1">Indirizzo</p>
-              <p class="font-bold text-light text-sm">Via Mascagni, 65</p>
-              <p class="text-muted text-sm">80128 Napoli (NA) — Vomero</p>
-              <p class="text-xs text-muted mt-1">🅿 Garage convenzionato nelle vicinanze</p>
-            </div>
+        <div class="card p-5 flex items-start gap-4" style="display:flex;">
+          <div class="icon-bg w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <p style="font-size:11px;color:#5E7A66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Indirizzo</p>
+            <p style="font-weight:700;color:#111;font-size:14px;">Via Mascagni, 65</p>
+            <p style="color:#5E7A66;font-size:13px;">80128 Napoli (NA) — Vomero</p>
+            <p style="font-size:12px;color:#5E7A66;margin-top:4px;">Garage convenzionato nelle vicinanze</p>
           </div>
         </div>
 
-        <div class="card p-5">
-          <div class="flex items-start gap-4">
-            <div class="icon-bg w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <div class="flex-1">
-              <p class="text-xs text-muted uppercase tracking-wider mb-2">Orari</p>
-              <div class="space-y-1.5">
-                <div class="flex justify-between">
-                  <span class="text-sm font-semibold text-light">Lun — Ven</span>
-                  <div class="text-right">
-                    <span class="text-sm text-muted block">09:00 – 13:30</span>
-                    <span class="text-sm text-muted block">16:00 – 19:30</span>
-                  </div>
+        <div class="card p-5 flex items-start gap-4" style="display:flex;">
+          <div class="icon-bg w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="flex-1">
+            <p style="font-size:11px;color:#5E7A66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Orari</p>
+            <div class="space-y-2">
+              <div class="flex justify-between">
+                <span style="font-weight:600;color:#111;font-size:14px;">Lun — Ven</span>
+                <div class="text-right">
+                  <span style="color:#5E7A66;font-size:13px;display:block;">09:00 – 13:30</span>
+                  <span style="color:#5E7A66;font-size:13px;display:block;">16:00 – 19:30</span>
                 </div>
-                <div class="h-px bg-border"></div>
-                <div class="flex justify-between items-center">
-                  <span class="text-sm text-muted">Sab — Dom</span>
-                  <span class="text-xs bg-ink2 border border-border text-muted px-2 py-0.5 rounded-full">Chiuso</span>
-                </div>
+              </div>
+              <div style="height:1px;background:#C5DEC5;"></div>
+              <div class="flex justify-between items-center">
+                <span style="color:#5E7A66;font-size:13px;">Sab — Dom</span>
+                <span style="font-size:11px;background:#EDF5EC;border:1px solid #C5DEC5;color:#5E7A66;padding:3px 10px;border-radius:50px;">Chiuso</span>
               </div>
             </div>
           </div>
@@ -1049,7 +1419,7 @@
       </div>
 
       <div class="lg:col-span-3 reveal">
-        <div class="map-wrap h-80 lg:h-[500px]">
+        <div class="map-wrap" style="height:480px;">
           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.8!2d14.2301!3d40.8435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133b08b7e5f0e1c3%3A0x0!2sVia+Pietro+Mascagni+65%2C+80127+Napoli+NA!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit"
                   width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade" title="CliVet Napoli Vomero"></iframe>
@@ -1058,70 +1428,196 @@
 
     </div>
   </div>
-</section>
 
-
-<!-- ════════════════════════════════════════════
-     CTA FINALE
-════════════════════════════════════════════ -->
-<section class="py-24 bg-ink2 relative overflow-hidden">
-  <div class="deco-blob w-96 h-96 bg-green/8 top-0 left-1/2 -translate-x-1/2 absolute"></div>
-  <div class="paw absolute -bottom-6 left-1/2 -translate-x-1/2">🐾</div>
-  <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-    <div class="text-5xl mb-4">💚</div>
-    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-light mb-4">
-      Il tuo animale merita le cure migliori.
-    </h2>
-    <p class="text-muted text-lg mb-2">Chiamaci durante gli orari di apertura per prenotare la tua visita.</p>
-    <p class="text-sm text-muted/60 mb-10">L'accesso senza appuntamento è consentito solo per emergenze non differibili.</p>
-    <a href="tel:+390815604403" class="btn-primary inline-flex items-center gap-3 text-xl font-black text-white px-10 py-5">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-      081 560 4403
-    </a>
-    <p class="text-muted text-sm mt-4">Lun–Ven · 09:00–13:30 / 16:00–19:30</p>
+  <!-- 🐱 Gatto sdraiato -->
+  <div id="cat-contatti" class="section-animal animal-enter-right cat-section" style="top:30px;right:14px;width:250px;height:144px;">
+    <span class="animal-bubble bubble-below">purrr~</span>
+    <svg viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg" width="250" height="144">
+      <!-- Body (stretched horizontal) -->
+      <ellipse cx="70" cy="52" rx="55" ry="22" fill="#F0844C"/>
+      <!-- Belly -->
+      <ellipse cx="70" cy="56" rx="40" ry="15" fill="#FAC59A" opacity=".6"/>
+      <!-- Tail -->
+      <path class="sa-tail" d="M118 48 Q148 36 140 20" stroke="#E06830" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Head (tucked, looking at viewer) -->
+      <circle cx="24" cy="42" r="20" fill="#F0844C"/>
+      <!-- Ears -->
+      <polygon points="12,24 16,10 26,24" fill="#F0844C"/>
+      <polygon points="14,23 17,13 25,23" fill="#FFB5A0"/>
+      <polygon points="22,24 32,10 36,24" fill="#F0844C"/>
+      <polygon points="23,23 32,13 35,23" fill="#FFB5A0"/>
+      <!-- Eyes (half-closed, sleepy) -->
+      <ellipse class="sa-eye" cx="17" cy="40" rx="5.5" ry="3.5" fill="#3CB648"/>
+      <ellipse cx="17" cy="40" rx="2.2" ry="3" fill="#111"/>
+      <ellipse class="sa-eye" cx="31" cy="40" rx="5.5" ry="3.5" fill="#3CB648"/>
+      <ellipse cx="31" cy="40" rx="2.2" ry="3" fill="#111"/>
+      <!-- Closed lid lines (sleepy) -->
+      <path d="M11.5 39 Q17 37 22.5 39" stroke="#C8845A" stroke-width="1.5" fill="none"/>
+      <path d="M25.5 39 Q31 37 36.5 39" stroke="#C8845A" stroke-width="1.5" fill="none"/>
+      <!-- Nose -->
+      <path d="M21 47 L24 50 L27 47 Z" fill="#E86060" opacity=".8"/>
+      <!-- Whiskers -->
+      <line x1="4" y1="44" x2="18" y2="47" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+      <line x1="4" y1="49" x2="18" y2="49" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+      <line x1="30" y1="47" x2="44" y2="44" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+      <line x1="30" y1="49" x2="44" y2="49" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+      <!-- Front paws extended -->
+      <ellipse cx="38" cy="68" rx="16" ry="8" fill="#D07038"/>
+      <ellipse cx="62" cy="70" rx="16" ry="8" fill="#D07038"/>
+    </svg>
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
+<!-- ══════════════════════════════════════════
+     CTA FINALE
+══════════════════════════════════════════ -->
+<section style="background:#1B4312;position:relative;overflow:hidden;" class="py-20">
+  <div style="position:absolute;top:-60px;right:-60px;width:400px;height:400px;background:rgba(255,255,255,.03);border-radius:60% 40% 55% 45% / 45% 55% 40% 60%;pointer-events:none;"></div>
+  <div class="paw-wm" style="bottom:-20px;left:50%;transform:translateX(-50%);opacity:.05;"><svg viewBox="0 0 50 55" width="220" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:10%;right:5%;transform:rotate(16deg);opacity:.06;"><svg viewBox="0 0 50 55" width="90" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="top:20%;left:4%;transform:rotate(-12deg);opacity:.05;"><svg viewBox="0 0 50 55" width="70" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative" style="z-index:1;">
+    <div style="margin-bottom:16px;">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="#5AB548" style="display:inline-block;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:900;color:#fff;margin-bottom:14px;">
+      Il tuo animale merita le cure migliori.
+    </h2>
+    <p style="color:rgba(255,255,255,.75);font-size:17px;margin-bottom:8px;">Chiamaci durante gli orari di apertura per prenotare la tua visita.</p>
+    <p style="color:rgba(255,255,255,.45);font-size:13px;margin-bottom:32px;">L'accesso senza appuntamento è consentito solo per emergenze non differibili.</p>
+    <a href="tel:+390815604403" class="btn-gold-lg" style="font-size:16px;padding:18px 22px 18px 32px;">
+      081 560 4403
+      <span class="arr"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></span>
+    </a>
+    <p style="color:rgba(255,255,255,.5);font-size:13px;margin-top:14px;">Lun–Ven · 09:00–13:30 / 16:00–19:30</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
      FOOTER
-════════════════════════════════════════════ -->
-<footer class="bg-ink border-t border-border py-10">
+══════════════════════════════════════════ -->
+<footer style="background:#111111;border-top:1px solid rgba(255,255,255,.06);" class="py-10">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
       <div class="flex items-center gap-3">
-        <div class="logo-box flex flex-col items-center">
-          <span class="text-base font-extrabold" style="color:#3CB648;">CliVet</span>
-          <span class="text-[7px] font-bold tracking-widest uppercase" style="color:#3CB648;">Ambulatorio Veterinario Vomero</span>
+        <div style="width:48px;height:48px;border-radius:50%;border:2px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(43,95,28,.1);">
+          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:11px;color:#5AB548;line-height:1;">CliVet</span>
+          <svg viewBox="0 0 50 55" width="13" height="15" fill="#5AB548" style="margin-top:2px;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
         </div>
-        <span class="text-muted text-sm hidden sm:inline">— Dal 1990</span>
+        <span style="color:rgba(255,255,255,.4);font-size:13px;">Dal 1990</span>
       </div>
-      <div class="flex flex-wrap gap-5 text-sm text-muted justify-center">
-        <a href="#chi-siamo"  class="hover:text-light transition-colors">Chi Siamo</a>
-        <a href="#servizi"    class="hover:text-light transition-colors">Servizi</a>
-        <a href="#team"       class="hover:text-light transition-colors">Team</a>
-        <a href="#consulenti" class="hover:text-light transition-colors">Consulenti</a>
-        <a href="#recensioni" class="hover:text-light transition-colors">Recensioni</a>
-        <a href="#contatti"   class="hover:text-light transition-colors">Contatti</a>
-        <a href="https://www.facebook.com/p/Clivet-Ambulatorio-Veterinario-Vomero-100064043493004/" target="_blank" rel="noopener" class="hover:text-light transition-colors">Facebook</a>
+
+      <div class="flex flex-wrap gap-5 justify-center">
+        <a href="#chi-siamo"  style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Chi Siamo</a>
+        <a href="#servizi"    style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Servizi</a>
+        <a href="#team"       style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Team</a>
+        <a href="#consulenti" style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Consulenti</a>
+        <a href="#recensioni" style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Recensioni</a>
+        <a href="#contatti"   style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Contatti</a>
+        <a href="https://www.facebook.com/p/Clivet-Ambulatorio-Veterinario-Vomero-100064043493004/" target="_blank" rel="noopener" style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Facebook</a>
       </div>
-      <div class="text-right text-xs text-muted">
-        <p>© 2024 CliVet · Via Mascagni 65, Napoli</p>
-        <p class="mt-0.5">P.I. 05979290631</p>
+
+      <div style="text-align:right;">
+        <p style="font-size:12px;color:rgba(255,255,255,.3);">© 2024 CliVet · Via Mascagni 65, Napoli</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.2);margin-top:2px;">P.I. 05979290631</p>
       </div>
     </div>
   </div>
 </footer>
 
 
+<!-- ══════════════════════════════════════════
+     FLYING PARROT (scroll-driven, fixed)
+══════════════════════════════════════════ -->
+<div id="flying-parrot" class="perched">
+  <svg viewBox="0 0 150 80" xmlns="http://www.w3.org/2000/svg" width="130" height="70">
+    <g class="fp-body-g">
+      <!-- Upper wing (blu ara) -->
+      <g class="fp-wing-t">
+        <path d="M72 38 C56 22 34 14 16 10 C38 26 60 38 68 44 Z" fill="#0D47A1"/>
+      </g>
+      <!-- Lower wing -->
+      <g class="fp-wing-b">
+        <path d="M72 50 C56 64 34 72 16 76 C38 60 60 50 68 46 Z" fill="#0D47A1"/>
+      </g>
+      <!-- Body blu reale -->
+      <ellipse cx="88" cy="44" rx="30" ry="14" fill="#1565C0" transform="rotate(-4 88 44)"/>
+      <!-- Petto giallo (ara ararauna) -->
+      <ellipse cx="98" cy="46" rx="17" ry="9" fill="#FFD600" opacity=".9" transform="rotate(-4 98 46)"/>
+      <!-- Coda lunga blu -->
+      <path d="M60 40 Q36 33 20 34" stroke="#0D47A1" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M60 48 Q36 57 22 62" stroke="#1565C0" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M60 44 Q32 44 16 48" stroke="#1976D2" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Testa blu -->
+      <circle cx="116" cy="38" r="16" fill="#1976D2"/>
+      <!-- Guancia bianca (tipica ara) -->
+      <ellipse cx="120" cy="44" rx="7" ry="5" fill="#FFFDE7" opacity=".9"/>
+      <!-- Eye -->
+      <circle cx="118" cy="33" r="5" fill="#FFFDE7"/>
+      <circle cx="118" cy="33" r="3" fill="#111"/>
+      <circle cx="117.2" cy="32" r="1.2" fill="#fff"/>
+      <!-- Becco grande curvo (tipico macaw) -->
+      <path d="M126 36 Q144 38 142 34 Q144 30 126 33 Z" fill="#37474F"/>
+      <path d="M126 39 Q136 44 133 41 Z" fill="#263238"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DOG MASCOT (scroll-driven, fixed)
+══════════════════════════════════════════ -->
+<div id="dog-mascot" class="idle">
+  <svg class="dog-mascot-svg" width="115" height="90" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+    <!-- Tail -->
+    <path class="dtail" d="M27 52 Q10 32 19 13" stroke="#C8845A" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+    <!-- Body + all parts in bob group -->
+    <g class="dog-bob-g">
+      <!-- Body -->
+      <ellipse cx="56" cy="56" rx="30" ry="21" fill="#E8A870"/>
+      <!-- Back legs (drawn before head so they appear behind) -->
+      <g class="d-bl"><rect x="31" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+      <g class="d-br"><rect x="45" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+      <!-- Head -->
+      <circle cx="83" cy="44" r="21" fill="#E8A870"/>
+      <!-- Left ear (floppy) -->
+      <ellipse class="dear" cx="73" cy="28" rx="8.5" ry="13" fill="#C8845A" transform="rotate(-18 73 28)"/>
+      <!-- Right ear -->
+      <ellipse cx="93" cy="27" rx="7.5" ry="12" fill="#C8845A" transform="rotate(14 93 27)"/>
+      <!-- Eyebrow -->
+      <path d="M84 33 Q88 30 92 33" stroke="#C8845A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Eye -->
+      <circle cx="88" cy="40" r="4.5" fill="#1A1A1A"/>
+      <circle cx="89.5" cy="38.5" r="1.8" fill="#fff"/>
+      <!-- Nose -->
+      <ellipse cx="97" cy="47" rx="5.5" ry="4.5" fill="#111"/>
+      <ellipse cx="96" cy="46" rx="2.2" ry="1.6" fill="rgba(255,255,255,.28)"/>
+      <!-- Mouth -->
+      <path d="M93 52 Q97 57 102 52" stroke="#555" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- Tongue (small, cute) -->
+      <ellipse cx="97" cy="57" rx="4" ry="3" fill="#E86060" opacity=".85"/>
+      <!-- Green collar + gold tag -->
+      <rect x="68" y="61" width="30" height="7.5" rx="3.8" fill="#2B5F1C" opacity=".88"/>
+      <ellipse cx="83" cy="65" rx="4" ry="3.5" fill="#E8A700"/>
+      <!-- Front legs (in front of body) -->
+      <g class="d-fl"><rect x="63" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+      <g class="d-fr"><rect x="77" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+    </g>
+  </svg>
+</div>
+
+
 <script>
-  // Mobile menu
-  const btn = document.getElementById('menu-btn');
+  // ── Mobile menu ──────────────────────────────────────────
+  const btn  = document.getElementById('menu-btn');
   const menu = document.getElementById('mobile-menu');
   btn.addEventListener('click', () => menu.classList.toggle('open'));
   menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
 
-  // Reveal on scroll
+  // ── Reveal on scroll ─────────────────────────────────────
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
@@ -1131,6 +1627,165 @@
     });
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── Dog mascot — scroll driven ───────────────────────────
+  const dogEl   = document.getElementById('dog-mascot');
+  const dogSvg  = dogEl.querySelector('svg');
+  let dogTimer, lastY = 0, facingRight = true;
+
+  function setDogState(walking) {
+    dogEl.classList.toggle('walking', walking);
+    dogEl.classList.toggle('idle',    !walking);
+  }
+
+  window.addEventListener('scroll', () => {
+    const scrollY   = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+
+    const progress  = Math.min(scrollY / maxScroll, 1);
+    const maxX      = window.innerWidth - 130;
+    dogEl.style.transform = `translateX(${progress * maxX}px)`;
+
+    // Flip direction
+    const goingDown = scrollY >= lastY;
+    if (goingDown !== facingRight) {
+      facingRight = goingDown;
+      dogSvg.style.transform = goingDown ? '' : 'scaleX(-1)';
+    }
+    lastY = scrollY;
+
+    setDogState(true);
+    clearTimeout(dogTimer);
+    dogTimer = setTimeout(() => setDogState(false), 650);
+  }, { passive: true });
+
+  // ── Flying parrot — scroll driven (va in senso opposto al cane) ──
+  const fpEl  = document.getElementById('flying-parrot');
+  const fpSvg = fpEl.querySelector('svg');
+  let fpTimer, lastYFp = 0, fpFacingLeft = true;
+  fpSvg.style.transform = 'scaleX(-1)'; // parte da destra → guarda a sinistra
+
+  function setFpState(flying) {
+    fpEl.classList.toggle('flying',  flying);
+    fpEl.classList.toggle('perched', !flying);
+  }
+
+  window.addEventListener('scroll', () => {
+    const scrollY   = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+
+    // Parrot moves right→left as user scrolls down (opposto al cane)
+    const progress = Math.min(scrollY / maxScroll, 1);
+    const maxX     = window.innerWidth - 150;
+    fpEl.style.transform = `translateX(${maxX * (1 - progress)}px)`;
+
+    // Direzione: scroll down → pappagallo va a sinistra → deve guardare a sinistra
+    const goingDown = scrollY >= lastYFp;
+    if (goingDown !== fpFacingLeft) {
+      fpFacingLeft = goingDown;
+      fpSvg.style.transform = goingDown ? 'scaleX(-1)' : '';
+    }
+    lastYFp = scrollY;
+
+    setFpState(true);
+    clearTimeout(fpTimer);
+    fpTimer = setTimeout(() => setFpState(false), 650);
+  }, { passive: true });
+
+  // ── Paw print trail ──────────────────────────────────────
+  const PAW_SVG = `<svg viewBox="0 0 50 55" xmlns="http://www.w3.org/2000/svg" fill="rgba(43,95,28,0.88)">
+    <ellipse cx="25" cy="39" rx="13" ry="11"/>
+    <ellipse cx="11" cy="23" rx="6"  ry="7.5" transform="rotate(-20 11 23)"/>
+    <ellipse cx="22" cy="15" rx="6"  ry="7.5"/>
+    <ellipse cx="33" cy="15" rx="6"  ry="7.5"/>
+    <ellipse cx="41" cy="23" rx="6"  ry="7.5" transform="rotate(20 41 23)"/>
+  </svg>`;
+
+  const rotations = [-18,-10,6,16,-8,22,-14,9,-20,13,-5,19,-11,7,-24,15];
+
+  const pawObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('stamped');
+        pawObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  function spawnPawPrints() {
+    document.body.style.position = 'relative';
+    const pageH = document.body.scrollHeight;
+    const step  = 380;
+    const count = Math.min(Math.floor((pageH - 400) / step), 20);
+    for (let i = 0; i < count; i++) {
+      const div = document.createElement('div');
+      const rot = rotations[i % rotations.length];
+      div.className  = 'paw-print';
+      div.style.cssText = `top:${500 + i * step}px;${i % 2 === 0 ? 'left:6px' : 'right:6px'};--rot:${rot}deg;`;
+      div.innerHTML  = PAW_SVG;
+      document.body.appendChild(div);
+      pawObs.observe(div);
+    }
+  }
+
+  // Spawn after full page load so scrollHeight is accurate
+  window.addEventListener('load', spawnPawPrints);
+
+  // ── Section animals — entrance observer ──────────────────
+  const animalObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in-scene'), 220);
+        animalObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.section-animal').forEach(el => animalObs.observe(el));
+
+  // ── Click bounce (all animals) ───────────────────────────
+  document.querySelectorAll('.section-animal').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.classList.remove('sa-clicked');
+      void el.offsetWidth;
+      el.classList.add('sa-clicked');
+    });
+    el.addEventListener('animationend', () => el.classList.remove('sa-clicked'));
+  });
+
+  // ── Parrot: click → fly away and return ──────────────────
+  const parrotEl = document.getElementById('parrot-rec');
+  if (parrotEl) {
+    parrotEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      parrotEl.style.transition = 'transform .5s ease-in, opacity .4s ease-in';
+      parrotEl.style.transform  = 'translate(220px,-160px) rotate(45deg)';
+      parrotEl.style.opacity    = '0';
+      setTimeout(() => {
+        parrotEl.style.transition = 'transform .75s cubic-bezier(.34,1.56,.64,1), opacity .5s ease';
+        parrotEl.style.transform  = '';
+        parrotEl.style.opacity    = '1';
+      }, 1300);
+    });
+  }
+
+  // ── Cat contatti: "purrr" tooltip on click ────────────────
+  const catContatti = document.getElementById('cat-contatti');
+  if (catContatti) {
+    catContatti.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (catContatti.querySelector('.purr-txt')) return;
+      const lbl = document.createElement('span');
+      lbl.className = 'purr-txt';
+      lbl.textContent = 'purrr~';
+      lbl.style.cssText = 'position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;color:#F0844C;font-family:"Poppins",sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .4s;';
+      catContatti.appendChild(lbl);
+      setTimeout(() => { lbl.style.opacity = '0'; }, 800);
+      setTimeout(() => lbl.remove(), 1200);
+    });
+  }
 </script>
 </body>
 </html>
