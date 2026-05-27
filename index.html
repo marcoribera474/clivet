@@ -331,6 +331,20 @@
     .hero-dog .sa-tail   { animation: sa-tail-sway 1.8s ease-in-out infinite; }
     .hero-dog .sa-tongue { animation: sa-tongue-wag 1.2s ease-in-out infinite; }
 
+    /* Idle: hedgehog */
+    @keyframes sa-hedgehog-sniff { 0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)} }
+    .hedgehog-section:hover { animation: sa-click .38s ease-in-out 2; }
+    /* Idle: turtle */
+    @keyframes sa-turtle-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    .turtle-section svg { animation: sa-turtle-bob 3.5s ease-in-out infinite; }
+    /* Idle: bird */
+    @keyframes sa-bird-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .bird-section svg { animation: sa-bird-bob 2.5s ease-in-out infinite; }
+    /* Idle: fish */
+    @keyframes sa-fish-swim { 0%,100%{transform:translateX(0) rotate(0deg)} 30%{transform:translateX(8px) rotate(4deg)} 70%{transform:translateX(-8px) rotate(-4deg)} }
+    @keyframes sa-bubble-rise { 0%{transform:translateY(0);opacity:.7} 100%{transform:translateY(-18px);opacity:0} }
+    .fish-section svg { animation: sa-fish-swim 3s ease-in-out infinite; }
+
     /* Hover reactions */
     .cat-section:hover .sa-tail  { animation: sa-tail-sway .35s ease-in-out infinite; }
     .bunny-section:hover         { animation: sa-hop .42s ease-in-out 2; }
@@ -377,12 +391,7 @@
 
       <!-- Logo -->
       <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
-        <div style="width:58px;height:58px;border-radius:50%;border:2.5px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EDF5EC;position:relative;overflow:hidden;">
-          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:13px;color:#2B5F1C;line-height:1;">CliVet</span>
-          <svg viewBox="0 0 50 55" width="16" height="18" fill="#2B5F1C" style="margin-top:2px;opacity:.8;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
-        </div>
-        <div>
-          <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:#1B4312;letter-spacing:-.3px;">CliVet</div>
+        <img src="logo-clivet.png" alt="CliVet — Ambulatorio Veterinario Vomero" style="height:58px;width:auto;display:block;">
           <div style="font-size:9px;font-weight:600;color:#5E7A66;letter-spacing:.1em;text-transform:uppercase;">Ambulatorio Veterinario</div>
         </div>
       </a>
@@ -784,6 +793,41 @@
     </svg>
   </div>
 
+  <!-- 🐢 Tartaruga curiosa (destra) -->
+  <div id="turtle-gallery" class="section-animal animal-enter-right turtle-section" style="bottom:0;right:16px;width:170px;height:130px;">
+    <div class="animal-bubble">🐢 ciao!</div>
+    <svg viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg" width="170" height="130">
+      <!-- Shadow -->
+      <ellipse cx="84" cy="124" rx="54" ry="6" fill="rgba(0,0,0,.07)"/>
+      <!-- Shell dome -->
+      <ellipse cx="84" cy="74" rx="50" ry="44" fill="#388E3C"/>
+      <!-- Shell pattern (hex patches) -->
+      <ellipse cx="84" cy="60" rx="26" ry="21" fill="#2E7D32" opacity=".55"/>
+      <ellipse cx="56" cy="77" rx="17" ry="14" fill="#2E7D32" opacity=".45"/>
+      <ellipse cx="112" cy="77" rx="17" ry="14" fill="#2E7D32" opacity=".45"/>
+      <ellipse cx="70" cy="91" rx="15" ry="12" fill="#2E7D32" opacity=".38"/>
+      <ellipse cx="98" cy="91" rx="15" ry="12" fill="#2E7D32" opacity=".38"/>
+      <!-- Shell rim highlight -->
+      <ellipse cx="84" cy="91" rx="52" ry="15" fill="#66BB6A" opacity=".28"/>
+      <!-- Head -->
+      <ellipse cx="130" cy="74" rx="22" ry="19" fill="#558B2F"/>
+      <!-- Eye -->
+      <circle cx="138" cy="68" r="4.5" fill="#111"/>
+      <circle cx="140" cy="66.5" r="1.7" fill="#fff"/>
+      <!-- Nostril -->
+      <circle cx="146" cy="77" r="2" fill="#33691E" opacity=".65"/>
+      <!-- Tiny smile -->
+      <path d="M138 80 Q143 85 148 80" stroke="#33691E" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <!-- Legs (4) -->
+      <ellipse cx="40" cy="107" rx="19" ry="11" fill="#558B2F" transform="rotate(-22 40 107)"/>
+      <ellipse cx="128" cy="107" rx="19" ry="11" fill="#558B2F" transform="rotate(22 128 107)"/>
+      <ellipse cx="52" cy="116" rx="17" ry="10" fill="#558B2F" transform="rotate(18 52 116)"/>
+      <ellipse cx="118" cy="116" rx="17" ry="10" fill="#558B2F" transform="rotate(-18 118 116)"/>
+      <!-- Tail -->
+      <path d="M32 84 Q16 80 10 70" stroke="#558B2F" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div class="text-center mb-10 reveal">
@@ -1087,6 +1131,42 @@
      CONSULENTI
 ══════════════════════════════════════════ -->
 <section id="consulenti" style="background:#fff;position:relative;overflow:hidden;" class="py-24">
+
+  <!-- 🦔 Riccio tra i consulenti -->
+  <div id="hedgehog-consulenti" class="section-animal animal-enter-bottom hedgehog-section" style="bottom:0;left:18px;width:190px;height:130px;">
+    <div class="animal-bubble">specialisti! 🌟</div>
+    <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg" width="190" height="130">
+      <!-- Body base -->
+      <ellipse cx="85" cy="88" rx="65" ry="36" fill="#6D4C41"/>
+      <!-- Spines (dark triangles pointing up) -->
+      <polygon points="22,86 30,55 38,86" fill="#212121" opacity=".88"/>
+      <polygon points="38,80 46,49 54,80" fill="#212121" opacity=".88"/>
+      <polygon points="54,74 62,43 70,74" fill="#212121" opacity=".88"/>
+      <polygon points="70,71 78,40 86,71" fill="#212121" opacity=".88"/>
+      <polygon points="86,70 94,39 102,70" fill="#212121" opacity=".88"/>
+      <polygon points="100,72 108,43 116,72" fill="#212121" opacity=".88"/>
+      <polygon points="114,77 122,48 130,77" fill="#212121" opacity=".88"/>
+      <!-- Belly (lighter) -->
+      <ellipse cx="83" cy="97" rx="50" ry="24" fill="#BCAAA4"/>
+      <!-- Head (lighter beige, facing right) -->
+      <ellipse cx="152" cy="89" rx="32" ry="28" fill="#A1887F"/>
+      <!-- Ear tiny -->
+      <ellipse cx="146" cy="64" rx="11" ry="9" fill="#A1887F"/>
+      <!-- Eye -->
+      <circle cx="163" cy="82" r="5" fill="#111"/>
+      <circle cx="165" cy="80.5" r="2" fill="#fff"/>
+      <!-- Pointy snout -->
+      <ellipse cx="180" cy="96" rx="11" ry="8" fill="#4E342E"/>
+      <ellipse cx="178" cy="94" rx="4" ry="3" fill="rgba(255,255,255,.18)"/>
+      <!-- Smile -->
+      <path d="M174 103 Q180 108 186 103" stroke="#3E2723" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Four tiny legs -->
+      <ellipse cx="38" cy="118" rx="14" ry="8" fill="#795548"/>
+      <ellipse cx="68" cy="122" rx="14" ry="8" fill="#795548"/>
+      <ellipse cx="105" cy="122" rx="14" ry="8" fill="#795548"/>
+      <ellipse cx="140" cy="116" rx="13" ry="7" fill="#795548"/>
+    </svg>
+  </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-14 reveal">
@@ -1478,6 +1558,38 @@
   <div class="paw-wm" style="top:10%;right:5%;transform:rotate(16deg);opacity:.06;"><svg viewBox="0 0 50 55" width="90" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
   <div class="paw-wm" style="top:20%;left:4%;transform:rotate(-12deg);opacity:.05;"><svg viewBox="0 0 50 55" width="70" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
 
+  <!-- 🐠 Pesciolino nella boccia -->
+  <div id="fish-cta" class="section-animal animal-enter-bottom fish-section" style="bottom:0;left:30px;width:150px;height:160px;z-index:2;">
+    <svg viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg" width="150" height="160">
+      <!-- Bowl body (glass) -->
+      <ellipse cx="55" cy="80" rx="44" ry="38" fill="rgba(100,210,255,.18)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <!-- Water fill -->
+      <ellipse cx="55" cy="88" rx="42" ry="26" fill="rgba(100,210,255,.22)"/>
+      <!-- Bowl neck -->
+      <rect x="38" y="42" width="34" height="14" rx="6" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+      <!-- Bowl rim -->
+      <ellipse cx="55" cy="42" rx="20" ry="6" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+      <!-- Fish body -->
+      <ellipse cx="50" cy="82" rx="18" ry="12" fill="#FF7043"/>
+      <!-- Fish tail -->
+      <path d="M32 82 Q18 70 16 78 Q18 94 32 82 Z" fill="#FF5722"/>
+      <!-- Fish stripe -->
+      <path d="M46 72 Q40 82 46 92" stroke="#FFAB91" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Fish eye -->
+      <circle cx="62" cy="78" r="4" fill="#fff"/>
+      <circle cx="63" cy="78" r="2.2" fill="#111"/>
+      <circle cx="63.8" cy="77.2" r="0.9" fill="#fff"/>
+      <!-- Bubbles -->
+      <circle cx="72" cy="62" r="4.5" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+      <circle cx="78" cy="50" r="3" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.3"/>
+      <circle cx="68" cy="44" r="2" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+      <!-- Bowl base -->
+      <ellipse cx="55" cy="116" rx="36" ry="8" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <!-- Glass shine -->
+      <path d="M22 65 Q16 75 18 88" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative" style="z-index:1;">
     <div style="margin-bottom:16px;">
       <svg viewBox="0 0 24 24" width="44" height="44" fill="#5AB548" style="display:inline-block;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -1504,10 +1616,7 @@
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
 
       <div class="flex items-center gap-3">
-        <div style="width:48px;height:48px;border-radius:50%;border:2px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(43,95,28,.1);">
-          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:11px;color:#5AB548;line-height:1;">CliVet</span>
-          <svg viewBox="0 0 50 55" width="13" height="15" fill="#5AB548" style="margin-top:2px;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
-        </div>
+        <img src="logo-clivet.png" alt="CliVet" style="height:44px;width:auto;display:block;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);">
         <span style="color:rgba(255,255,255,.4);font-size:13px;">Dal 1990</span>
       </div>
 

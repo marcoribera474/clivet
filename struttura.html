@@ -98,6 +98,8 @@
     .sa-ear-l { transform-box:fill-box; transform-origin:50% 100%; }
     .cat-section .sa-tail { animation: sa-tail-sway 2.2s ease-in-out infinite; }
     .cat-section .sa-eye  { animation: sa-cat-blink 3.5s ease-in-out infinite; }
+    .bunny-section .sa-nose  { animation: sa-nose-twitch 1.8s ease-in-out infinite; }
+    .bunny-section .sa-ear-l { animation: sa-ear-sway 3s ease-in-out infinite; }
     @keyframes sa-click { 0%,100%{transform:scale(1)} 40%{transform:scale(1.2)} 70%{transform:scale(.90)} }
     .section-animal.sa-clicked { animation: sa-click .48s cubic-bezier(.36,.07,.19,.97); }
     @media (max-width: 767px) { .section-animal { transform-origin: bottom right; opacity: 0; } .section-animal.in-scene { opacity: 1 !important; transform: scale(.65); } }
@@ -125,14 +127,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-[72px]">
       <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
-        <div style="width:58px;height:58px;border-radius:50%;border:2.5px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EDF5EC;">
-          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:13px;color:#2B5F1C;line-height:1;">CliVet</span>
-          <svg viewBox="0 0 50 55" width="16" height="18" fill="#2B5F1C" style="margin-top:2px;opacity:.8;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
-        </div>
-        <div>
-          <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:#1B4312;letter-spacing:-.3px;">CliVet</div>
-          <div style="font-size:9px;font-weight:600;color:#5E7A66;letter-spacing:.1em;text-transform:uppercase;">Ambulatorio Veterinario</div>
-        </div>
+        <img src="logo-clivet.png" alt="CliVet — Ambulatorio Veterinario Vomero" style="height:58px;width:auto;display:block;">
       </a>
       <div class="hidden md:flex items-center gap-7">
         <a href="index.html" style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Home</a>
@@ -203,6 +198,46 @@
   <div style="position:absolute;top:60px;right:80px;width:12px;height:12px;border-radius:50%;background:#E8A700;opacity:.5;"></div>
   <div style="position:absolute;top:80px;right:100px;width:8px;height:8px;border-radius:50%;background:#E8A700;opacity:.35;"></div>
   <div style="position:absolute;bottom:80px;left:60px;width:10px;height:10px;border-radius:50%;background:#2B5F1C;opacity:.15;"></div>
+
+  <!-- 🐰 Coniglietto bianco (bottom-left) -->
+  <div id="bunny-struttura" class="section-animal animal-enter-bottom bunny-section" style="bottom:0;left:14px;width:170px;height:220px;">
+    <div class="animal-bubble">ciao! 🐾</div>
+    <svg viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg" width="170" height="220">
+      <!-- Left long ear -->
+      <ellipse class="sa-ear-l" cx="32" cy="28" rx="10" ry="26" fill="#F5F5F5"/>
+      <ellipse cx="32" cy="28" rx="5" ry="21" fill="#FFCDD2"/>
+      <!-- Right ear -->
+      <ellipse cx="62" cy="24" rx="10" ry="26" fill="#F5F5F5" transform="rotate(8 62 24)"/>
+      <ellipse cx="62" cy="24" rx="5" ry="21" fill="#FFCDD2" transform="rotate(8 62 24)"/>
+      <!-- Body -->
+      <ellipse cx="50" cy="97" rx="36" ry="32" fill="#F5F5F5"/>
+      <!-- Belly -->
+      <ellipse cx="52" cy="106" rx="22" ry="22" fill="#FCE4EC" opacity=".5"/>
+      <!-- Head -->
+      <circle cx="50" cy="65" r="28" fill="#F5F5F5"/>
+      <!-- Eyes (red/pink — white rabbit) -->
+      <circle cx="38" cy="60" r="5" fill="#EF9A9A"/>
+      <circle cx="38" cy="60" r="2.8" fill="#111"/>
+      <circle cx="36.8" cy="58.8" r="1.2" fill="#fff"/>
+      <circle cx="62" cy="60" r="5" fill="#EF9A9A"/>
+      <circle cx="62" cy="60" r="2.8" fill="#111"/>
+      <circle cx="60.8" cy="58.8" r="1.2" fill="#fff"/>
+      <!-- Nose -->
+      <ellipse class="sa-nose" cx="50" cy="73" rx="6" ry="4.5" fill="#F48FB1"/>
+      <!-- Mouth -->
+      <path d="M46 78 Q50 83 54 78" stroke="#CE93D8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- Whiskers -->
+      <line x1="14" y1="70" x2="34" y2="73" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="14" y1="76" x2="34" y2="76" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="66" y1="73" x2="86" y2="70" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="66" y1="76" x2="86" y2="76" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <!-- Front paws -->
+      <ellipse cx="34" cy="126" rx="14" ry="9" fill="#F5F5F5"/>
+      <ellipse cx="66" cy="126" rx="14" ry="9" fill="#F5F5F5"/>
+      <!-- Fluffy tail -->
+      <circle cx="15" cy="110" r="10" fill="#F5F5F5"/>
+    </svg>
+  </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -466,10 +501,7 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div style="width:48px;height:48px;border-radius:50%;border:2px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(43,95,28,.1);">
-          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:11px;color:#5AB548;line-height:1;">CliVet</span>
-          <svg viewBox="0 0 50 55" width="13" height="15" fill="#5AB548" style="margin-top:2px;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
-        </div>
+        <img src="logo-clivet.png" alt="CliVet" style="height:44px;width:auto;display:block;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);">
         <span style="color:rgba(255,255,255,.4);font-size:13px;">Dal 1990</span>
       </div>
       <div class="flex flex-wrap gap-5 justify-center">

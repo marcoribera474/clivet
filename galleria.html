@@ -45,6 +45,23 @@
     @keyframes fp-wing-up{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-38deg)}} @keyframes fp-wing-down{0%,100%{transform:rotate(0deg)}50%{transform:rotate(38deg)}} @keyframes fp-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
     #flying-parrot.flying .fp-wing-t{animation:fp-wing-up .3s ease-in-out infinite} #flying-parrot.flying .fp-wing-b{animation:fp-wing-down .3s ease-in-out infinite} #flying-parrot.perched .fp-body-g{animation:fp-hover .85s ease-in-out infinite}
     @media(prefers-reduced-motion:reduce){#dog-mascot{display:none !important}#flying-parrot{display:none !important}.paw-print{display:none !important}}
+    /* ══ SECTION ANIMALS ══ */
+    .section-animal{position:absolute;pointer-events:auto;cursor:pointer;z-index:20;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .5s ease;filter:drop-shadow(0 6px 16px rgba(0,0,0,.14));}
+    .animal-enter-right{transform:translateX(200px);opacity:0;} .animal-enter-bottom{transform:translateY(130px) scale(.55);opacity:0;} .animal-enter-fly{transform:translate(160px,-110px) rotate(32deg);opacity:0;} .animal-enter-fade{opacity:0;transform:scale(.75);}
+    .section-animal.in-scene{opacity:1!important;transform:none;}
+    @keyframes sa-tail-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(30deg)}} @keyframes sa-cat-blink{0%,93%{transform:scaleY(1)}96%{transform:scaleY(.08)}100%{transform:scaleY(1)}} @keyframes sa-nose-twitch{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.35)}} @keyframes sa-ear-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}} @keyframes sa-body-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}} @keyframes sa-wing-idle{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-22deg)}96%{transform:rotate(0)}}
+    .sa-tail{transform-box:fill-box;transform-origin:0% 100%} .sa-eye{transform-box:fill-box;transform-origin:50% 50%} .sa-ear-l{transform-box:fill-box;transform-origin:50% 100%} .sa-wing-l{transform-box:fill-box;transform-origin:100% 50%}
+    .cat-section .sa-tail{animation:sa-tail-sway 2.2s ease-in-out infinite} .cat-section .sa-eye{animation:sa-cat-blink 3.5s ease-in-out infinite}
+    .bird-section .sa-wing-l{animation:sa-wing-idle 3.8s ease-in-out infinite}
+    @keyframes sa-bird-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .bird-section svg{animation:sa-bird-bob 2.5s ease-in-out infinite}
+    .cat-section:hover .sa-tail{animation:sa-tail-sway .35s ease-in-out infinite}
+    @keyframes sa-click{0%,100%{transform:scale(1)}40%{transform:scale(1.2)}70%{transform:scale(.90)}}
+    .section-animal.sa-clicked{animation:sa-click .48s cubic-bezier(.36,.07,.19,.97);}
+    .animal-bubble{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);background:#fff;border:1.5px solid #2B5F1C;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:#1B4312;white-space:nowrap;font-family:'Poppins',sans-serif;opacity:0;transition:opacity .4s ease,transform .4s ease;pointer-events:none;}
+    .section-animal.in-scene .animal-bubble{opacity:1;transform:translateX(-50%) translateY(0);}
+    @media(max-width:767px){.section-animal{transform-origin:bottom right;opacity:0;}.section-animal.in-scene{opacity:1!important;transform:scale(.65);}}
+    @media(prefers-reduced-motion:reduce){.section-animal{display:none!important;}}
     /* Gallery */
     .g-item { position: relative; overflow: hidden; border-radius: 18px; cursor: pointer; }
     .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
@@ -75,11 +92,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-[72px]">
       <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
-        <div style="width:58px;height:58px;border-radius:50%;border:2.5px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EDF5EC;">
-          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:13px;color:#2B5F1C;line-height:1;">CliVet</span>
-          <svg viewBox="0 0 50 55" width="16" height="18" fill="#2B5F1C" style="margin-top:2px;opacity:.8;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
-        </div>
-        <div><div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:#1B4312;letter-spacing:-.3px;">CliVet</div><div style="font-size:9px;font-weight:600;color:#5E7A66;letter-spacing:.1em;text-transform:uppercase;">Ambulatorio Veterinario</div></div>
+                <img src="logo-clivet.png" alt="CliVet — Ambulatorio Veterinario Vomero" style="height:58px;width:auto;display:block;">
       </a>
       <div class="hidden md:flex items-center gap-7">
         <a href="index.html"     style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Home</a>
@@ -122,7 +135,49 @@
 <!-- ══════════════════════════════════════════
      GALLERY GRID
 ══════════════════════════════════════════ -->
-<section style="background:#EDF5EC;" class="pt-16 pb-8">
+<section style="background:#EDF5EC;position:relative;overflow:hidden;" class="pt-16 pb-8">
+
+  <!-- 🐱 Gatto arancio che sbircia dalla galleria -->
+  <div id="cat-gallery-pg" class="section-animal animal-enter-right cat-section" style="bottom:10px;right:16px;width:180px;height:200px;">
+    <div class="animal-bubble">che bello! 😻</div>
+    <svg viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg" width="180" height="200">
+      <!-- Tail -->
+      <path class="sa-tail" d="M18 115 Q2 88 8 65" stroke="#D4703A" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Body -->
+      <ellipse cx="58" cy="98" rx="36" ry="30" fill="#E8824A"/>
+      <!-- Belly -->
+      <ellipse cx="60" cy="105" rx="22" ry="20" fill="#FAC59A" opacity=".55"/>
+      <!-- Left ear -->
+      <polygon points="30,44 38,22 54,44" fill="#E8824A"/>
+      <polygon points="33,42 38,26 51,42" fill="#FFB5A0"/>
+      <!-- Right ear -->
+      <polygon points="62,44 76,22 84,44" fill="#E8824A"/>
+      <polygon points="64,42 76,26 82,42" fill="#FFB5A0"/>
+      <!-- Head -->
+      <circle cx="57" cy="58" r="32" fill="#E8824A"/>
+      <!-- Belly patch face -->
+      <ellipse cx="57" cy="66" rx="18" ry="15" fill="#FAC59A" opacity=".45"/>
+      <!-- Eyes -->
+      <ellipse class="sa-eye" cx="44" cy="52" rx="8" ry="8.5" fill="#3CB648"/>
+      <ellipse cx="44" cy="52" rx="3.8" ry="7.5" fill="#111"/>
+      <circle cx="42" cy="49" r="2" fill="#fff"/>
+      <ellipse class="sa-eye" cx="70" cy="52" rx="8" ry="8.5" fill="#3CB648"/>
+      <ellipse cx="70" cy="52" rx="3.8" ry="7.5" fill="#111"/>
+      <circle cx="68" cy="49" r="2" fill="#fff"/>
+      <!-- Nose -->
+      <path d="M53 65 L57 69 L61 65 Z" fill="#E86060" opacity=".9"/>
+      <!-- Mouth -->
+      <path d="M51 71 Q57 77 63 71" stroke="#C8845A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Whiskers -->
+      <line x1="16" y1="61" x2="36" y2="64" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+      <line x1="16" y1="69" x2="36" y2="69" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+      <line x1="78" y1="64" x2="98" y2="61" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+      <line x1="78" y1="69" x2="98" y2="69" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+      <!-- Front paw -->
+      <ellipse cx="42" cy="124" rx="13" ry="8" fill="#D4703A"/>
+      <ellipse cx="70" cy="126" rx="13" ry="8" fill="#D4703A"/>
+    </svg>
+  </div>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div class="text-center mb-10 reveal">
@@ -178,7 +233,39 @@
 <!-- ══════════════════════════════════════════
      FOLLOW US
 ══════════════════════════════════════════ -->
-<section style="background:#EDF5EC;" class="pb-20">
+<section style="background:#EDF5EC;position:relative;overflow:hidden;" class="pb-20">
+
+  <!-- 🐦 Canarino che canta -->
+  <div id="bird-facebook" class="section-animal animal-enter-bottom bird-section" style="bottom:0;left:24px;width:130px;height:155px;">
+    <div class="animal-bubble">tweet tweet! 🎵</div>
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" width="130" height="155">
+      <!-- Branch -->
+      <rect x="5" y="118" width="110" height="11" rx="5.5" fill="#8D6E63"/>
+      <!-- Tail feathers -->
+      <path d="M42 104 Q26 118 14 126" stroke="#F9A825" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M36 106 Q22 122 12 132" stroke="#FDD835" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- Wing -->
+      <ellipse class="sa-wing-l" cx="46" cy="86" rx="18" ry="25" fill="#F9A825" transform="rotate(-12 46 86)"/>
+      <!-- Body -->
+      <ellipse cx="64" cy="82" rx="30" ry="34" fill="#FDD835"/>
+      <!-- Belly lighter -->
+      <ellipse cx="68" cy="92" rx="20" ry="22" fill="#FFF9C4" opacity=".65"/>
+      <!-- Head -->
+      <circle cx="75" cy="48" r="24" fill="#FDD835"/>
+      <!-- Crest -->
+      <path d="M72 26 Q75 10 79 6 Q83 16 78 26" fill="#F9A825"/>
+      <!-- Eye -->
+      <circle cx="83" cy="44" r="5.5" fill="#111"/>
+      <circle cx="85" cy="42.5" r="2" fill="#fff"/>
+      <!-- Beak -->
+      <polygon points="92,52 106,47 92,60" fill="#FF8F00"/>
+      <!-- Cheek blush -->
+      <ellipse cx="78" cy="55" rx="7" ry="5" fill="#FFCC80" opacity=".45"/>
+      <!-- Feet on branch -->
+      <path d="M54 118 L46 130 M46 130 L38 124 M46 130 L44 136" stroke="#6D4C41" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M76 118 L82 130 M82 130 L90 124 M82 130 L84 136" stroke="#6D4C41" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="reveal" style="background:#fff;border:1px solid #C5DEC5;border-radius:24px;padding:40px 32px;text-align:center;box-shadow:0 2px 12px rgba(43,95,28,.05);">
       <div style="width:64px;height:64px;border-radius:50%;background:rgba(43,95,28,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
@@ -211,7 +298,7 @@
 <footer style="background:#111111;border-top:1px solid rgba(255,255,255,.06);" class="py-10">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3"><div style="width:48px;height:48px;border-radius:50%;border:2px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(43,95,28,.1);"><span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:11px;color:#5AB548;line-height:1;">CliVet</span><svg viewBox="0 0 50 55" width="13" height="15" fill="#5AB548" style="margin-top:2px;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div><span style="color:rgba(255,255,255,.4);font-size:13px;">Dal 1990</span></div>
+      <div class="flex items-center gap-3">        <img src="logo-clivet.png" alt="CliVet" style="height:44px;width:auto;display:block;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);"><span style="color:rgba(255,255,255,.4);font-size:13px;">Dal 1990</span></div>
       <div class="flex flex-wrap gap-5 justify-center">
         <a href="struttura.html" style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">La Struttura</a>
         <a href="servizi.html"   style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Servizi</a>
@@ -275,6 +362,10 @@
   const pawObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('stamped');pawObs.unobserve(e.target);}});},{threshold:0.15});
   function spawnPawPrints(){const ph=document.body.scrollHeight,step=380,count=Math.min(Math.floor((ph-400)/step),20);for(let i=0;i<count;i++){const div=document.createElement('div'),rot=rotations[i%rotations.length];div.className='paw-print';div.style.cssText=`top:${500+i*step}px;${i%2===0?'left:6px':'right:6px'};--rot:${rot}deg;`;div.innerHTML=PAW_SVG;document.body.appendChild(div);pawObs.observe(div);}}
   window.addEventListener('load',spawnPawPrints);
+
+  // ── Section animals ──────────────────────────────────────
+  const animalObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in-scene'),220);animalObs.unobserve(e.target);}});},{threshold:0.2});
+  document.querySelectorAll('.section-animal').forEach(el=>{animalObs.observe(el);el.addEventListener('click',(ev)=>{ev.stopPropagation();el.classList.remove('sa-clicked');void el.offsetWidth;el.classList.add('sa-clicked');});el.addEventListener('animationend',()=>el.classList.remove('sa-clicked'));});
 </script>
 </body>
 </html>
