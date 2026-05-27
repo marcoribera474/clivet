@@ -364,6 +364,27 @@
     @media (prefers-reduced-motion: reduce) {
       .section-animal { display: none !important; }
     }
+
+    /* ── Vet scene (fixed right margin, ≥ 1440 px only) ─────── */
+    #vet-scene{position:fixed;right:12px;top:84px;width:190px;height:500px;z-index:45;pointer-events:none;}
+    @media(max-width:1439px){#vet-scene{display:none!important;}}
+    #vet-figure{position:absolute;left:0;top:0;width:72px;transform:translate(123px,108px);}
+    #vet-walker{width:72px;}
+    #vet-dog-sad,#vet-dog-happy{position:absolute;left:0;top:310px;width:68px;height:60px;transition:opacity .5s ease;}
+    #vet-dog-happy{opacity:0;}
+    #vet-bubble{position:absolute;left:4px;top:214px;background:#fff;border:2.5px solid #2B5F1C;border-radius:14px 14px 14px 3px;padding:5px 10px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;color:#1B4312;white-space:nowrap;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;}
+    #vet-bubble::after{content:'';position:absolute;bottom:-10px;left:12px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid #2B5F1C;}
+    .vet-leg-l,.vet-leg-r{transform-box:fill-box;transform-origin:50% 0%;}
+    @keyframes vet-walk-l{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+    @keyframes vet-walk-r{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+    #vet-walker.vet-walking .vet-leg-l{animation:vet-walk-l .42s ease-in-out infinite;}
+    #vet-walker.vet-walking .vet-leg-r{animation:vet-walk-r .42s ease-in-out infinite;}
+    .vet-arm-l{transform-box:fill-box;transform-origin:50% 0%;}
+    @keyframes vet-pet{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-55deg)}}
+    #vet-walker.vet-petting .vet-arm-l{animation:vet-pet .62s ease-in-out infinite;}
+    .dog-tail{transform-box:fill-box;transform-origin:0% 50%;}
+    @keyframes dog-wag{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-30deg)}}
+    #vet-dog-happy .dog-tail{animation:dog-wag .32s ease-in-out infinite;}
   </style>
 </head>
 <body>
@@ -1891,6 +1912,168 @@
       setTimeout(() => lbl.remove(), 1200);
     });
   }
+
+  // ── Vet scene scroll driver ──────────────────────────────
+  (function(){
+    var scene =document.getElementById('vet-scene');
+    if(!scene)return;
+    if(window.innerWidth<1440){scene.style.display='none';return;}
+    var fig   =document.getElementById('vet-figure');
+    var walker=document.getElementById('vet-walker');
+    var sad   =document.getElementById('vet-dog-sad');
+    var happy =document.getElementById('vet-dog-happy');
+    var bub   =document.getElementById('vet-bubble');
+    var chiEl =document.getElementById('chi-siamo');
+    function tick(){
+      var end=chiEl?(chiEl.offsetTop+chiEl.offsetHeight*.35):(window.innerHeight*2.4);
+      var p  =Math.min(1,Math.max(0,window.scrollY/end));
+      // Vet position: translate(123,108) → translate(60,260)
+      var p1 =Math.min(1,p/.68);
+      fig.style.transform='translate('+Math.round(123-63*p1)+'px,'+Math.round(108+152*p1)+'px)';
+      // Walk / pet state
+      if(p>.03&&p<.66){walker.className='vet-walking';}
+      else if(p>=.66){walker.className='vet-petting';}
+      else{walker.className='';}
+      // Dog sad → happy
+      var dp=Math.min(1,Math.max(0,(p-.70)/.10));
+      sad.style.opacity=String(1-dp);
+      happy.style.opacity=String(dp);
+      // Speech bubble
+      if(p>=.82){
+        var bp=Math.min(1,(p-.82)/.12);
+        bub.style.opacity=String(bp);
+        bub.style.transform='translateY('+Math.round((1-bp)*10)+'px)';
+      }else{
+        bub.style.opacity='0';
+        bub.style.transform='translateY(10px)';
+      }
+    }
+    window.addEventListener('scroll',tick,{passive:true});
+    window.addEventListener('resize',function(){
+      if(window.innerWidth<1440)scene.style.display='none';
+      else{scene.style.display='';tick();}
+    });
+    tick();
+  })();
 </script>
+
+<!-- ── Vet scene: donna veterinaria scende le scale verso il cagnolino ── -->
+<div id="vet-scene" aria-hidden="true">
+
+  <!-- Static staircase SVG -->
+  <svg style="position:absolute;left:0;top:0;width:190px;height:500px;" viewBox="0 0 190 500" xmlns="http://www.w3.org/2000/svg">
+    <!-- Step 1 (top-right) -->
+    <rect x="118" y="218" width="72" height="11" rx="3" fill="#5a9068"/>
+    <rect x="118" y="229" width="72" height="6"  fill="#3d6b4a"/>
+    <rect x="118" y="229" width="12" height="61" fill="#3d6b4a"/>
+    <!-- Step 2 (middle) -->
+    <rect x="59"  y="290" width="71" height="11" rx="3" fill="#5a9068"/>
+    <rect x="59"  y="301" width="71" height="6"  fill="#3d6b4a"/>
+    <rect x="59"  y="301" width="12" height="61" fill="#3d6b4a"/>
+    <!-- Step 3 (bottom-left) -->
+    <rect x="0"   y="362" width="71" height="11" rx="3" fill="#5a9068"/>
+    <rect x="0"   y="373" width="71" height="6"  fill="#3d6b4a"/>
+    <!-- Floor -->
+    <rect x="0"   y="373" width="190" height="14" rx="3" fill="#3a6347"/>
+  </svg>
+
+  <!-- Vet figure (JS moves via transform:translate) -->
+  <div id="vet-figure">
+    <div id="vet-walker">
+      <svg viewBox="0 0 72 110" width="72" height="110" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hair bun -->
+        <circle cx="36" cy="9" r="7" fill="#2c1a10"/>
+        <!-- Head -->
+        <ellipse cx="36" cy="23" rx="13" ry="14" fill="#f9c89a"/>
+        <!-- Dark hair top arc -->
+        <path d="M23 19 Q23 9 36 8 Q49 9 49 19" fill="#2c1a10"/>
+        <!-- Eyes -->
+        <circle cx="30" cy="22" r="2.3" fill="#1a0a04"/>
+        <circle cx="42" cy="22" r="2.3" fill="#1a0a04"/>
+        <circle cx="30.9" cy="21.2" r=".9" fill="#fff"/>
+        <circle cx="42.9" cy="21.2" r=".9" fill="#fff"/>
+        <!-- Smile -->
+        <path d="M29 28 Q36 34 43 28" stroke="#c06830" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- Neck -->
+        <rect x="30" y="35" width="12" height="7" rx="3" fill="#f9c89a"/>
+        <!-- White coat body -->
+        <path d="M13 41 L20 37 L36 40 L52 37 L59 41 L60 86 L12 86 Z" fill="#eef3fa"/>
+        <!-- Lapels -->
+        <path d="M36 40 L22 50 L36 54 Z" fill="#dde6f2"/>
+        <path d="M36 40 L50 50 L36 54 Z" fill="#dde6f2"/>
+        <!-- Stethoscope -->
+        <path d="M31 54 Q21 63 22 73 Q23 80 30 82" stroke="#2B5F1C" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="30" cy="82" r="4" fill="#2B5F1C"/>
+        <!-- Left arm (animates on petting) -->
+        <rect class="vet-arm-l" x="5" y="42" width="11" height="32" rx="5" fill="#eef3fa"/>
+        <circle cx="10.5" cy="75" r="5.5" fill="#f9c89a"/>
+        <!-- Right arm -->
+        <rect class="vet-arm-r" x="56" y="42" width="11" height="32" rx="5" fill="#eef3fa"/>
+        <circle cx="61.5" cy="75" r="5.5" fill="#f9c89a"/>
+        <!-- Left leg -->
+        <rect class="vet-leg-l" x="18" y="84" width="13" height="24" rx="6" fill="#c6d4e4"/>
+        <!-- Right leg -->
+        <rect class="vet-leg-r" x="41" y="84" width="13" height="24" rx="6" fill="#c6d4e4"/>
+        <!-- Shoes -->
+        <ellipse cx="24.5" cy="109" rx="9"   ry="4.5" fill="#2a2a2a"/>
+        <ellipse cx="47.5" cy="109" rx="9"   ry="4.5" fill="#2a2a2a"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Sad dog (waits at bottom of stairs) -->
+  <div id="vet-dog-sad">
+    <svg viewBox="0 0 68 60" width="68" height="60" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="34" cy="44" rx="22" ry="14" fill="#c4843c"/>
+      <circle  cx="50" cy="28" r="14"          fill="#c4843c"/>
+      <!-- Droopy ears -->
+      <ellipse cx="40" cy="22" rx="6" ry="11" fill="#a86828" transform="rotate(-20 40 22)"/>
+      <ellipse cx="61" cy="22" rx="6" ry="11" fill="#a86828" transform="rotate(20 61 22)"/>
+      <!-- Sad eyes (inner corners raised) -->
+      <path d="M43 25 Q47 22 51 25" stroke="#3a1e08" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M51 25 Q55 22 59 25" stroke="#3a1e08" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M44 21 Q47 19 49 21" stroke="#3a1e08" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M52 21 Q55 19 57 21" stroke="#3a1e08" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- Sad mouth -->
+      <path d="M44 35 Q50 33 56 35" stroke="#8a4818" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- Droopy tail (curves down) -->
+      <path d="M13 43 Q7 52 11 57" stroke="#c4843c" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="24" cy="57" rx="7" ry="4" fill="#a86828"/>
+      <ellipse cx="42" cy="57" rx="7" ry="4" fill="#a86828"/>
+      <ellipse cx="52" cy="31" rx="3.5" ry="2.5" fill="#2a0a04"/>
+    </svg>
+  </div>
+
+  <!-- Happy dog (fades in when vet arrives) -->
+  <div id="vet-dog-happy">
+    <svg viewBox="0 0 68 60" width="68" height="60" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="34" cy="44" rx="22" ry="14" fill="#c4843c"/>
+      <circle  cx="50" cy="28" r="14"          fill="#c4843c"/>
+      <!-- Perky ears -->
+      <ellipse cx="38" cy="15" rx="5" ry="10" fill="#a86828" transform="rotate(-25 38 15)"/>
+      <ellipse cx="61" cy="14" rx="5" ry="10" fill="#a86828" transform="rotate(20 61 14)"/>
+      <!-- Happy eyes (^_^) -->
+      <path d="M44 25 Q47 21 50 25" stroke="#3a1e08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M50 25 Q53 21 56 25" stroke="#3a1e08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M44 21 Q47 18 50 20" stroke="#3a1e08" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M50 20 Q53 18 56 21" stroke="#3a1e08" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- Big smile + tongue -->
+      <path d="M43 33 Q50 39 57 33" stroke="#8a4818" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="38" rx="4.5" ry="3" fill="#e87878"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="60" cy="33" rx="4"   ry="2.5" fill="#e8a090" opacity=".5"/>
+      <ellipse cx="42" cy="33" rx="4"   ry="2.5" fill="#e8a090" opacity=".5"/>
+      <!-- Wagging tail (up) -->
+      <path class="dog-tail" d="M12 40 Q5 30 13 22" stroke="#c4843c" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="24" cy="57" rx="7" ry="4" fill="#a86828"/>
+      <ellipse cx="42" cy="57" rx="7" ry="4" fill="#a86828"/>
+      <ellipse cx="52" cy="31" rx="3.5" ry="2.5" fill="#2a0a04"/>
+    </svg>
+  </div>
+
+  <!-- Speech bubble -->
+  <div id="vet-bubble">Siamo qui per voi&nbsp;🐾</div>
+
+</div>
 </body>
 </html>
