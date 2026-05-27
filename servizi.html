@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servizi — CliVet Ambulatorio Veterinario Vomero | Napoli</title>
+  <meta name="description" content="Tutti i servizi di CliVet al Vomero di Napoli: clinica generale, chirurgia, cardiologia, oftalmologia, ortopedia, laboratorio analisi, day hospital, visite domiciliari." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #EDF5EC; color: #111111; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    h2, h3 { font-family: 'Playfair Display', serif !important; font-style: italic !important; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 55'%3E%3Cellipse cx='25' cy='39' rx='13' ry='11' fill='%232B5F1C'/%3E%3Cellipse cx='11' cy='23' rx='6' ry='7.5' transform='rotate(-20 11 23)' fill='%232B5F1C'/%3E%3Cellipse cx='22' cy='15' rx='6' ry='7.5' fill='%232B5F1C'/%3E%3Cellipse cx='33' cy='15' rx='6' ry='7.5' fill='%232B5F1C'/%3E%3Cellipse cx='41' cy='23' rx='6' ry='7.5' transform='rotate(20 41 23)' fill='%232B5F1C'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 130px 143px; opacity: 0.032; pointer-events: none; z-index: 0;
+    }
+    .paw-wm { position: absolute; pointer-events: none; user-select: none; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 10px; background: #E8A700; color: #111; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; padding: 11px 14px 11px 20px; border-radius: 50px; box-shadow: 0 4px 18px rgba(232,167,0,.32); transition: background .2s, transform .15s, box-shadow .2s; }
+    .btn-gold:hover { background: #D4940A; transform: translateY(-2px); box-shadow: 0 8px 26px rgba(232,167,0,.42); }
+    .btn-gold .arr { background: #111; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .btn-gold-lg { display: inline-flex; align-items: center; gap: 12px; background: #E8A700; color: #111; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .07em; text-transform: uppercase; padding: 15px 18px 15px 28px; border-radius: 50px; box-shadow: 0 4px 20px rgba(232,167,0,.32); transition: background .2s, transform .15s; }
+    .btn-gold-lg:hover { background: #D4940A; transform: translateY(-2px); }
+    .btn-gold-lg .arr { background: #111; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card { background: #fff; border: 1px solid #C5DEC5; border-radius: 20px; box-shadow: 0 2px 12px rgba(43,95,28,.05); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(43,95,28,.10); border-color: rgba(43,95,28,.28); }
+    .icon-bg { background: rgba(43,95,28,.07); border: 1px solid rgba(43,95,28,.13); }
+    .photo-card { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,.10); }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .photo-card:hover img { transform: scale(1.04); }
+    .photo-card-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,30,10,.88) 35%, transparent 100%); }
+    .photo-card-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .section-line { width: 48px; height: 4px; background: linear-gradient(90deg, #2B5F1C, #5AB548); border-radius: 2px; }
+    .wave-bottom { display: block; width: 100%; line-height: 0; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    #dog-mascot { position: fixed; bottom: 0; left: 0; z-index: 99; pointer-events: none; will-change: transform; display: none; }
+    @media (min-width: 768px) { #dog-mascot { display: block; } }
+    .dog-mascot-svg { filter: drop-shadow(0 4px 12px rgba(0,0,0,.16)); }
+    #dog-mascot .d-fl, #dog-mascot .d-fr, #dog-mascot .d-bl, #dog-mascot .d-br { transform-box: fill-box; transform-origin: 50% 0%; }
+    #dog-mascot .dtail { transform-box: fill-box; transform-origin: 0% 80%; transition: transform .35s ease; }
+    #dog-mascot .dear { transform-box: fill-box; transform-origin: 50% 100%; }
+    @keyframes leg-a     { 0%,100%{transform:rotate(-24deg);} 50%{transform:rotate(24deg);} }
+    @keyframes leg-b     { 0%,100%{transform:rotate(24deg);}  50%{transform:rotate(-24deg);} }
+    @keyframes dog-bob   { 0%,100%{transform:translateY(0);}  50%{transform:translateY(-5px);} }
+    @keyframes tail-wag  { 0%,100%{transform:rotate(0deg);}   50%{transform:rotate(42deg);} }
+    @keyframes ear-flap  { 0%,100%{transform:rotate(0deg);}   50%{transform:rotate(-12deg);} }
+    #dog-mascot.walking .dog-bob-g { animation: dog-bob .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-fl { animation: leg-a .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-fr { animation: leg-b .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-bl { animation: leg-b .38s ease-in-out infinite; }
+    #dog-mascot.walking .d-br { animation: leg-a .38s ease-in-out infinite; }
+    #dog-mascot.walking .dear { animation: ear-flap .38s ease-in-out infinite; }
+    #dog-mascot.walking .dtail { transform: rotate(-22deg); }
+    #dog-mascot.idle .dtail { animation: tail-wag .75s ease-in-out infinite; }
+    .paw-print { position: absolute; width: 32px; height: 32px; pointer-events: none; z-index: 10; opacity: 0; }
+    @keyframes paw-stamp { 0%{transform:scale(0) rotate(var(--rot,0deg));opacity:0;} 55%{transform:scale(1.4) rotate(calc(var(--rot,0deg) + 5deg));opacity:.85;} 100%{transform:scale(1) rotate(var(--rot,0deg));opacity:.13;} }
+    .paw-print.stamped { animation: paw-stamp .48s cubic-bezier(.36,.07,.19,.97) forwards; }
+    #flying-parrot { position: fixed; top: 6px; left: 0; z-index: 97; pointer-events: none; will-change: transform; display: none; }
+    @media (min-width: 768px) { #flying-parrot { display: block; } }
+    .fp-wing-t { transform-box: fill-box; transform-origin: 100% 100%; }
+    .fp-wing-b { transform-box: fill-box; transform-origin: 100% 0%; }
+    @keyframes fp-wing-up   { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-38deg)} }
+    @keyframes fp-wing-down { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(38deg)} }
+    @keyframes fp-hover     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    #flying-parrot.flying .fp-wing-t { animation: fp-wing-up .3s ease-in-out infinite; }
+    #flying-parrot.flying .fp-wing-b { animation: fp-wing-down .3s ease-in-out infinite; }
+    #flying-parrot.perched .fp-body-g { animation: fp-hover .85s ease-in-out infinite; }
+    .animal-bubble { position: absolute; background: #fff; border: 2.5px solid #2B5F1C; border-radius: 20px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: #2B5F1C; font-family: 'Poppins', sans-serif; white-space: nowrap; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(10px); opacity: 0; transition: opacity .5s ease 1.4s, transform .5s ease 1.4s; pointer-events: none; box-shadow: 0 4px 18px rgba(43,95,28,.18); z-index: 30; }
+    .animal-bubble::after { content: ''; position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 11px solid #2B5F1C; }
+    .animal-bubble::before { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 9px solid #fff; z-index: 1; }
+    .section-animal.in-scene .animal-bubble { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .section-animal { position: absolute; pointer-events: auto; cursor: pointer; z-index: 20; transition: transform .7s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; filter: drop-shadow(0 6px 16px rgba(0,0,0,.14)); }
+    .animal-enter-bottom { transform: translateY(130px) scale(.55); opacity: 0; }
+    .section-animal.in-scene { opacity: 1 !important; transform: none; }
+    @keyframes sa-nose-twitch { 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(1.35)} }
+    @keyframes sa-ear-sway    { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-9deg)} }
+    .sa-nose  { transform-box:fill-box; transform-origin:50% 50%; }
+    .sa-ear-l { transform-box:fill-box; transform-origin:50% 100%; }
+    .bunny-section .sa-nose  { animation: sa-nose-twitch 1.8s ease-in-out infinite; }
+    .bunny-section .sa-ear-l { animation: sa-ear-sway 3s ease-in-out infinite; }
+    @keyframes sa-hop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+    .bunny-section:hover { animation: sa-hop .42s ease-in-out 2; }
+    @keyframes sa-click { 0%,100%{transform:scale(1)} 40%{transform:scale(1.2)} 70%{transform:scale(.90)} }
+    .section-animal.sa-clicked { animation: sa-click .48s cubic-bezier(.36,.07,.19,.97); }
+    @media (max-width: 767px) { .section-animal { transform-origin: bottom right; opacity: 0; } .section-animal.in-scene { opacity: 1 !important; transform: scale(.65); } }
+    @media (prefers-reduced-motion: reduce) { #dog-mascot { display: none !important; } #flying-parrot { display: none !important; } .paw-print { display: none !important; } .section-animal { display: none !important; } }
+    /* Specialist badge */
+    .specialist-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(43,95,28,.06); border: 1px solid rgba(43,95,28,.18); border-radius: 50px; padding: 3px 10px; font-size: 11px; color: #2B5F1C; font-weight: 600; margin-top: 4px; }
+    /* Check list item */
+    .check-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .check-item svg { flex-shrink: 0; margin-top: 1px; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div style="background:#1B4312; color:#fff;" class="text-xs font-medium py-2 px-4 flex flex-wrap items-center justify-between gap-3">
+  <span class="flex items-center gap-1.5">
+    <svg class="w-3 h-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+    Via Mascagni 65, Vomero — Napoli
+  </span>
+  <a href="tel:+390815604403" style="background:#E8A700; color:#111; font-family:'Poppins',sans-serif; font-weight:700; font-size:11px; letter-spacing:.05em; border-radius:50px; padding:5px 14px; text-transform:uppercase;">☎ 081 560 4403</a>
+</div>
+
+<!-- NAVBAR -->
+<nav style="background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.08);" class="sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+      <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
+        <div style="width:58px;height:58px;border-radius:50%;border:2.5px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EDF5EC;">
+          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:13px;color:#2B5F1C;line-height:1;">CliVet</span>
+          <svg viewBox="0 0 50 55" width="16" height="18" fill="#2B5F1C" style="margin-top:2px;opacity:.8;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:#1B4312;letter-spacing:-.3px;">CliVet</div>
+          <div style="font-size:9px;font-weight:600;color:#5E7A66;letter-spacing:.1em;text-transform:uppercase;">Ambulatorio Veterinario</div>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="index.html"     style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Home</a>
+        <a href="struttura.html" style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">La Struttura</a>
+        <a href="servizi.html" style="font-size:14px;font-weight:500;color:#111;position:relative;padding-bottom:3px;">
+          Servizi
+          <span style="position:absolute;bottom:-4px;left:0;right:0;height:3px;background:#E8A700;border-radius:2px;"></span>
+        </a>
+        <a href="team.html"      style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Il Team</a>
+        <a href="galleria.html"  style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Galleria</a>
+        <a href="contatti.html"  style="font-size:14px;font-weight:500;color:#5E7A66;" class="hover:text-gray-900 transition-colors">Contatti</a>
+      </div>
+      <a href="tel:+390815604403" class="btn-gold hidden md:inline-flex">
+        PRENOTA VISITA
+        <span class="arr"><svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+      </a>
+      <button id="menu-btn" class="md:hidden p-2" style="color:#5E7A66;">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" style="background:#fff;border-top:1px solid #C5DEC5;" class="md:hidden px-4 py-4 space-y-2">
+    <a href="index.html"         class="block py-2 text-sm" style="color:#5E7A66;">Home</a>
+    <a href="struttura.html"     class="block py-2 text-sm" style="color:#5E7A66;">La Struttura</a>
+    <a href="servizi.html"       class="block py-2 text-sm font-semibold" style="color:#111;">Servizi</a>
+    <a href="team.html"          class="block py-2 text-sm" style="color:#5E7A66;">Il Team</a>
+    <a href="galleria.html"      class="block py-2 text-sm" style="color:#5E7A66;">Galleria</a>
+    <a href="contatti.html"      class="block py-2 text-sm" style="color:#5E7A66;">Contatti</a>
+    <a href="tel:+390815604403" class="btn-gold mt-3 justify-center w-full">PRENOTA VISITA<span class="arr"><svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span></a>
+  </div>
+</nav>
+
+
+<!-- HERO COMPATTO -->
+<section style="background:#1B4312;position:relative;overflow:hidden;padding:64px 0 0;">
+  <div class="paw-wm" style="top:12%;right:4%;transform:rotate(18deg);opacity:.07;"><svg viewBox="0 0 50 55" width="100" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="paw-wm" style="bottom:25%;left:3%;transform:rotate(-10deg);opacity:.05;"><svg viewBox="0 0 50 55" width="70" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative" style="z-index:1;padding-bottom:64px;">
+    <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:18px;display:flex;align-items:center;gap:6px;">
+      <a href="index.html" style="color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Home</a>
+      <span style="opacity:.4;">›</span>
+      <span style="color:rgba(255,255,255,.85);">Servizi</span>
+    </div>
+    <h1 style="font-family:'Poppins',sans-serif;font-size:clamp(36px,5.5vw,68px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.05;margin-bottom:16px;">I Nostri Servizi</h1>
+    <p style="color:rgba(255,255,255,.65);font-size:17px;max-width:560px;line-height:1.6;">Assistenza veterinaria completa: dall'area medica e chirurgica a quella oncologica, oftalmologica e odontoiatrica. Tutto in un'unica struttura indipendente.</p>
+    <!-- Quick links -->
+    <div class="flex flex-wrap gap-2 mt-8">
+      <a href="#medica"     style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:50px;transition:background .2s;" class="hover:bg-white/20">Area Medica</a>
+      <a href="#chirurgia"  style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:50px;transition:background .2s;" class="hover:bg-white/20">Chirurgia</a>
+      <a href="#specialisti" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:50px;transition:background .2s;" class="hover:bg-white/20">Specialisti</a>
+      <a href="#diagnostica" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:50px;transition:background .2s;" class="hover:bg-white/20">Diagnostica</a>
+    </div>
+  </div>
+  <svg class="wave-bottom" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:50px;">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+  </svg>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FEATURED: DIAGNOSTICA + CHIRURGIA
+══════════════════════════════════════════ -->
+<section id="chirurgia" style="background:#fff;position:relative;overflow:hidden;" class="pt-20 pb-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+      <div class="photo-card" style="height:280px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.MTAxMTczNDg3Mw.jpg" alt="Diagnostica per immagini CliVet" loading="lazy" />
+        <div class="photo-card-grad"></div>
+        <div class="photo-card-body">
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(43,95,28,.3);border-radius:50px;padding:3px 12px;margin-bottom:6px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#5AB548;display:inline-block;"></span>
+            <span style="font-size:11px;color:#9EE89E;font-weight:600;">Diagnostica per Immagini</span>
+          </div>
+          <h3 style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#fff;">Radiologia &amp; Ecografia</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.5;">Diagnosi accurate e non invasive. Radiologia digitale diretta ed ecografia Doppler con refertazione immediata in struttura.</p>
+        </div>
+      </div>
+      <div class="photo-card" style="height:280px;">
+        <img src="https://irp-cdn.multiscreensite.com/ee836177/import/base/img.LTUyMTM3NDk1MQ.jpg" alt="Chirurgia veterinaria CliVet Napoli" loading="lazy" />
+        <div class="photo-card-grad"></div>
+        <div class="photo-card-body">
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(43,95,28,.3);border-radius:50px;padding:3px 12px;margin-bottom:6px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#5AB548;display:inline-block;"></span>
+            <span style="font-size:11px;color:#9EE89E;font-weight:600;">Chirurgia</span>
+          </div>
+          <h3 style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#fff;">Sala Operatoria Attrezzata</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.5;">Interventi con anestesia TIVA e inalatoria, monitoraggio continuo ECG/SpO₂/ETCO₂, degenza post-operatoria.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     AREA MEDICA
+══════════════════════════════════════════ -->
+<section id="medica" style="background:#fff;position:relative;overflow:hidden;" class="py-16">
+  <div class="paw-wm" style="top:5%;right:2%;transform:rotate(14deg);opacity:.04;"><svg viewBox="0 0 50 55" width="120" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Prestazioni principali</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:#111;margin-top:8px;">Area Medica &amp; Clinica</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+
+      <!-- Clinica Generale -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Clinica Generale</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott. Ciarnelli · Dott.ssa Sarli</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Prima visita, diagnosi e follow-up delle patologie più comuni. Visite preventive annuali, gestione delle terapie mediche e controlli post-operatori. Il punto di partenza per ogni percorso di cura.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Prima visita + anamnesi completa</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Esame obiettivo completo</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Piano terapeutico personalizzato</span></div>
+        </div>
+      </div>
+
+      <!-- Profilassi e Vaccinazioni -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Profilassi &amp; Vaccinazioni</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Prevenzione integrata</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Protocollo vaccinale personalizzato in base all'età, stile di vita e rischio epidemiologico. Prevenzione antiparassitaria integrata con prodotti di ultima generazione.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Vaccinazioni core e non-core</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Antiparassitario interno ed esterno</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Libretto sanitario aggiornato</span></div>
+        </div>
+      </div>
+
+      <!-- Day Hospital -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Day Hospital</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Degenza giornaliera</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Degenza diurna pre e post-operatoria con monitoraggio continuo dei parametri vitali. Fluidoterapia, terapia intensiva leggera e assistenza infermieristica dedicata.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Monitoraggio ECG + SpO₂</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Fluidoterapia endovenosa</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Assistenza veterinaria continua</span></div>
+        </div>
+      </div>
+
+      <!-- Laboratorio Analisi -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Laboratorio Analisi</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Risultati rapidi in struttura</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Esami ematologici, biochimici, urinari e citologici eseguiti direttamente in sede. Disponibilità rapida dei referti per diagnosi urgenti e controlli di routine.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Emocromo completo + biochimici</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Urinalisi + parassitologico</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Citologia su ago aspirato</span></div>
+        </div>
+      </div>
+
+      <!-- Anagrafe e Sterilizzazioni -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Anagrafe &amp; Sterilizzazioni</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Convenzionato Comune di Napoli</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Iscrizione all'anagrafe canina, applicazione microchip ISO e passaporto europeo. Sterilizzazioni a tariffa convenzionata grazie al Progetto del Comune di Napoli.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Microchip ISO 15 cifre</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Passaporto europeo per animali</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Sterilizzazione convenzionata</span></div>
+        </div>
+      </div>
+
+      <!-- Visite Domiciliari -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Visite Domiciliari</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Solo su appuntamento</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Per animali anziani, post-operati o con difficoltà di trasporto: il veterinario viene direttamente a domicilio. Visita completa, prelievi e medicazioni senza stress per il tuo animale.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Visita medica completa</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Prelievi e medicazioni</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Consulenza telefonica post-visita</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SPECIALISTI
+══════════════════════════════════════════ -->
+<section id="specialisti" style="background:#EDF5EC;position:relative;overflow:hidden;" class="py-20">
+  <div class="paw-wm" style="bottom:5%;left:3%;transform:rotate(-12deg);opacity:.05;"><svg viewBox="0 0 50 55" width="90" fill="#2B5F1C"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <div class="section-line mx-auto mb-3"></div>
+      <span style="font-size:11px;font-weight:700;color:#2B5F1C;text-transform:uppercase;letter-spacing:.1em;">Con i nostri consulenti</span>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:#111;margin-top:8px;">Specializzazioni Avanzate</h2>
+      <p style="color:#5E7A66;max-width:480px;margin:10px auto 0;line-height:1.6;">Grazie al nostro network di 5 specialisti esterni, CliVet offre prestazioni che normalmente richiedono grandi cliniche universitarie.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+
+      <!-- Cardiologia -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Cardiologia</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott.ssa Fortunata Farina</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Diagnosi e gestione delle cardiopatie congenite e acquisite. Master II livello Cardiologia (Univ. Torino). Esaminatrice ufficiale FSA per cardiopatie congenite.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">ECG + Holter</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Ecocardiografia Doppler</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Screening FSA certificato</span></div>
+        </div>
+      </div>
+
+      <!-- Oftalmologia -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Oftalmologia</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott.ssa Alessandra Guerriero</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Specialista SOVI in patologie oculari. Formazione al Camelot Hospital di Fort Lauderdale (USA). Past President Delegazione Campania SCIVAC.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Cataratta, glaucoma, ulcere corneali</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Test di Schirmer + fluorescina</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">ERG retinografía</span></div>
+        </div>
+      </div>
+
+      <!-- Ortopedia -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Ortopedia</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott. Ciarnelli</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Trattamento chirurgico e conservativo di fratture, displasie dell'anca e del gomito, rottura del legamento crociato e patologie osteoarticolari complesse.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Radiografie + piano chirurgico</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Chirurgia ortopedica</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Recupero funzionale post-op</span></div>
+        </div>
+      </div>
+
+      <!-- Endoscopia / Gastroenterologia -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Endoscopia &amp; Gastroenterologia</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott.ssa Anna Fusco</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Specializzazione in endoscopia rigida e flessibile (Salò) e gastroenterologia (Perugia). Diagnosi e trattamento delle patologie gastroenteriche con approccio mini-invasivo.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Endoscopia rigida + flessibile</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Gastroscopia + colonscopia</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Biopsia endoscopica</span></div>
+        </div>
+      </div>
+
+      <!-- Esotici / Piccoli Mammiferi -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Esotici &amp; Piccoli Mammiferi</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott. Dario D'Ovidio</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">Diplomato ECZM Small Mammal (2014). Professore universitario a Napoli e Parma. Conigli, roditori, uccelli, rettili e animali selvatici gestiti con protocolli avanzati.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Conigli, furetti, ricci</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Patologia aviare + rettili</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Animali selvatici</span></div>
+        </div>
+      </div>
+
+      <!-- Nutrizione e Anestesiologia -->
+      <div class="card p-6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          </div>
+          <div>
+            <h3 style="font-weight:700;color:#111;font-size:16px;margin-bottom:2px;">Nutrizione &amp; Anestesiologia</h3>
+            <span style="font-size:11px;color:#2B5F1C;font-weight:600;">Dott. Gerardo Siani</span>
+          </div>
+        </div>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;margin-bottom:14px;">ERASMUS UAB Barcellona + Royal Veterinary College Londra. Specialista in nutrizione clinica personalizzata e anestesia TIVA per le procedure chirurgiche più complesse.</p>
+        <div class="space-y-1.5">
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Piano nutrizionale clinico</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Anestesia TIVA avanzata</span></div>
+          <div class="check-item"><svg class="w-4 h-4" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span style="font-size:12px;color:#444;">Gestione paziente critico</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bunny -->
+  <div id="bunny-servizi" class="section-animal animal-enter-bottom bunny-section" style="bottom:0;right:30px;width:200px;height:220px;">
+    <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" width="200" height="220">
+      <ellipse class="sa-ear-l" cx="34" cy="30" rx="10" ry="28" fill="#F5F0EB" style="transform-origin:34px 55px;"/>
+      <ellipse cx="34" cy="28" rx="5.5" ry="22" fill="#E8B0B0" opacity=".7"/>
+      <ellipse cx="66" cy="30" rx="10" ry="28" fill="#F5F0EB" style="transform-origin:66px 55px;"/>
+      <ellipse cx="66" cy="28" rx="5.5" ry="22" fill="#E8B0B0" opacity=".7"/>
+      <ellipse cx="50" cy="96" rx="30" ry="28" fill="#F5F0EB"/>
+      <ellipse cx="50" cy="100" rx="18" ry="18" fill="#fff" opacity=".6"/>
+      <circle cx="18" cy="92" r="8" fill="#fff"/>
+      <circle cx="50" cy="64" r="24" fill="#F5F0EB"/>
+      <circle cx="41" cy="62" r="5" fill="#E8A0A0"/><circle cx="41.8" cy="60.8" r="2" fill="#fff"/>
+      <circle cx="59" cy="62" r="5" fill="#E8A0A0"/><circle cx="59.8" cy="60.8" r="2" fill="#fff"/>
+      <path class="sa-nose" d="M47 71 L50 74 L53 71 Z" fill="#E86060" opacity=".8"/>
+      <path d="M50 74 L50 78 M46 78 Q50 82 54 78" stroke="#C8A0A0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <line x1="22" y1="69" x2="42" y2="72" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="22" y1="74" x2="42" y2="74" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="58" y1="72" x2="78" y2="69" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <line x1="58" y1="74" x2="78" y2="74" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+      <ellipse cx="36" cy="120" rx="11" ry="8" fill="#EDE8E2"/>
+      <ellipse cx="64" cy="120" rx="11" ry="8" fill="#EDE8E2"/>
+    </svg>
+  </div>
+
+  <svg class="wave-bottom" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:50px;margin-top:40px;">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+  </svg>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     NOTA APPUNTAMENTO
+══════════════════════════════════════════ -->
+<section style="background:#fff;" class="pb-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal" style="background:rgba(43,95,28,.04);border:1px solid rgba(43,95,28,.15);border-radius:20px;padding:28px 32px;display:flex;align-items:flex-start;gap:18px;">
+      <div style="width:44px;height:44px;border-radius:50%;background:#EDF5EC;border:1px solid #C5DEC5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg class="w-5 h-5" style="color:#2B5F1C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <p style="font-family:'Poppins',sans-serif;font-weight:700;color:#111;font-size:15px;margin-bottom:6px;">Tutti i servizi sono solo su appuntamento</p>
+        <p style="color:#5E7A66;font-size:13px;line-height:1.65;">L'accesso senza appuntamento è consentito esclusivamente per <strong style="color:#111;">emergenze non differibili</strong>. Per qualsiasi visita, contattaci telefonicamente al <a href="tel:+390815604403" style="color:#2B5F1C;font-weight:600;">081 560 4403</a> durante gli orari di apertura: Lunedì–Venerdì 09:00–13:30 / 16:00–19:30.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA FINALE -->
+<section style="background:#1B4312;position:relative;overflow:hidden;" class="py-20">
+  <div class="paw-wm" style="bottom:-20px;left:50%;transform:translateX(-50%);opacity:.05;"><svg viewBox="0 0 50 55" width="220" fill="#fff"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg></div>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative" style="z-index:1;">
+    <div style="margin-bottom:16px;"><svg viewBox="0 0 24 24" width="44" height="44" fill="#5AB548" style="display:inline-block;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+    <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(24px,4vw,38px);font-weight:900;color:#fff;margin-bottom:14px;">Il tuo animale merita le cure migliori.</h2>
+    <p style="color:rgba(255,255,255,.75);font-size:17px;margin-bottom:32px;">Prenota la tua visita chiamandoci durante gli orari di apertura.</p>
+    <a href="tel:+390815604403" class="btn-gold-lg" style="font-size:16px;padding:18px 22px 18px 32px;">
+      081 560 4403
+      <span class="arr"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></span>
+    </a>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background:#111111;border-top:1px solid rgba(255,255,255,.06);" class="py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div style="width:48px;height:48px;border-radius:50%;border:2px solid #2B5F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(43,95,28,.1);">
+          <span style="font-family:'Poppins',sans-serif;font-weight:900;font-size:11px;color:#5AB548;line-height:1;">CliVet</span>
+          <svg viewBox="0 0 50 55" width="13" height="15" fill="#5AB548" style="margin-top:2px;"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>
+        </div>
+        <span style="color:rgba(255,255,255,.4);font-size:13px;">Dal 1990</span>
+      </div>
+      <div class="flex flex-wrap gap-5 justify-center">
+        <a href="struttura.html" style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">La Struttura</a>
+        <a href="servizi.html"   style="font-size:13px;color:rgba(255,255,255,.8);">Servizi</a>
+        <a href="team.html"      style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Il Team</a>
+        <a href="galleria.html"  style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Galleria</a>
+        <a href="contatti.html"  style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Contatti</a>
+        <a href="https://www.facebook.com/p/Clivet-Ambulatorio-Veterinario-Vomero-100064043493004/" target="_blank" rel="noopener" style="font-size:13px;color:rgba(255,255,255,.5);" class="hover:text-white transition-colors">Facebook</a>
+      </div>
+      <div style="text-align:right;">
+        <p style="font-size:12px;color:rgba(255,255,255,.3);">© 2024 CliVet · Via Mascagni 65, Napoli</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.2);margin-top:2px;">P.I. 05979290631</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- DOG MASCOT -->
+<div id="dog-mascot" class="idle">
+  <svg class="dog-mascot-svg" width="115" height="90" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+    <path class="dtail" d="M27 52 Q10 32 19 13" stroke="#C8845A" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+    <g class="dog-bob-g">
+      <ellipse cx="56" cy="56" rx="30" ry="21" fill="#E8A870"/>
+      <g class="d-bl"><rect x="31" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+      <g class="d-br"><rect x="45" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+      <circle cx="83" cy="44" r="21" fill="#E8A870"/>
+      <ellipse class="dear" cx="73" cy="28" rx="8.5" ry="13" fill="#C8845A" transform="rotate(-18 73 28)"/>
+      <ellipse cx="93" cy="27" rx="7.5" ry="12" fill="#C8845A" transform="rotate(14 93 27)"/>
+      <path d="M84 33 Q88 30 92 33" stroke="#C8845A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="88" cy="40" r="4.5" fill="#1A1A1A"/><circle cx="89.5" cy="38.5" r="1.8" fill="#fff"/>
+      <ellipse cx="97" cy="47" rx="5.5" ry="4.5" fill="#111"/>
+      <path d="M93 52 Q97 57 102 52" stroke="#555" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="97" cy="57" rx="4" ry="3" fill="#E86060" opacity=".85"/>
+      <rect x="68" y="61" width="30" height="7.5" rx="3.8" fill="#2B5F1C" opacity=".88"/>
+      <ellipse cx="83" cy="65" rx="4" ry="3.5" fill="#E8A700"/>
+      <g class="d-fl"><rect x="63" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+      <g class="d-fr"><rect x="77" y="70" width="12" height="20" rx="6" fill="#D07438"/></g>
+    </g>
+  </svg>
+</div>
+
+<!-- FLYING PARROT -->
+<div id="flying-parrot" class="perched">
+  <svg viewBox="0 0 150 80" xmlns="http://www.w3.org/2000/svg" width="130" height="70">
+    <g class="fp-body-g">
+      <g class="fp-wing-t"><path d="M72 38 C56 22 34 14 16 10 C38 26 60 38 68 44 Z" fill="#0D47A1"/></g>
+      <g class="fp-wing-b"><path d="M72 50 C56 64 34 72 16 76 C38 60 60 50 68 46 Z" fill="#0D47A1"/></g>
+      <ellipse cx="88" cy="44" rx="30" ry="14" fill="#1565C0" transform="rotate(-4 88 44)"/>
+      <ellipse cx="98" cy="46" rx="17" ry="9" fill="#FFD600" opacity=".9" transform="rotate(-4 98 46)"/>
+      <path d="M60 40 Q36 33 20 34" stroke="#0D47A1" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="116" cy="38" r="16" fill="#1976D2"/>
+      <ellipse cx="120" cy="44" rx="7" ry="5" fill="#FFFDE7" opacity=".9"/>
+      <circle cx="118" cy="33" r="5" fill="#FFFDE7"/><circle cx="118" cy="33" r="3" fill="#111"/><circle cx="117.2" cy="32" r="1.2" fill="#fff"/>
+      <path d="M126 36 Q144 38 142 34 Q144 30 126 33 Z" fill="#37474F"/>
+    </g>
+  </svg>
+</div>
+
+<script>
+  const btn = document.getElementById('menu-btn'), menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  const obs = new IntersectionObserver((entries) => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 65); obs.unobserve(e.target); } }); }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  const dogEl = document.getElementById('dog-mascot'), dogSvg = dogEl.querySelector('svg');
+  let dogTimer, lastY = 0, facingRight = true;
+  function setDogState(w) { dogEl.classList.toggle('walking', w); dogEl.classList.toggle('idle', !w); }
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY, ms = document.body.scrollHeight - window.innerHeight;
+    if (ms <= 0) return;
+    dogEl.style.transform = `translateX(${Math.min(sy/ms,1)*(window.innerWidth-130)}px)`;
+    const gd = sy >= lastY;
+    if (gd !== facingRight) { facingRight = gd; dogSvg.style.transform = gd ? '' : 'scaleX(-1)'; }
+    lastY = sy; setDogState(true); clearTimeout(dogTimer); dogTimer = setTimeout(() => setDogState(false), 650);
+  }, { passive: true });
+  const fpEl = document.getElementById('flying-parrot'), fpSvg = fpEl.querySelector('svg');
+  let fpTimer, lastYFp = 0, fpFacingLeft = true;
+  fpSvg.style.transform = 'scaleX(-1)';
+  function setFpState(f) { fpEl.classList.toggle('flying', f); fpEl.classList.toggle('perched', !f); }
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY, ms = document.body.scrollHeight - window.innerHeight;
+    if (ms <= 0) return;
+    fpEl.style.transform = `translateX(${(window.innerWidth-150)*(1-Math.min(sy/ms,1))}px)`;
+    const gd = sy >= lastYFp;
+    if (gd !== fpFacingLeft) { fpFacingLeft = gd; fpSvg.style.transform = gd ? 'scaleX(-1)' : ''; }
+    lastYFp = sy; setFpState(true); clearTimeout(fpTimer); fpTimer = setTimeout(() => setFpState(false), 650);
+  }, { passive: true });
+  const PAW_SVG = `<svg viewBox="0 0 50 55" xmlns="http://www.w3.org/2000/svg" fill="rgba(43,95,28,0.88)"><ellipse cx="25" cy="39" rx="13" ry="11"/><ellipse cx="11" cy="23" rx="6" ry="7.5" transform="rotate(-20 11 23)"/><ellipse cx="22" cy="15" rx="6" ry="7.5"/><ellipse cx="33" cy="15" rx="6" ry="7.5"/><ellipse cx="41" cy="23" rx="6" ry="7.5" transform="rotate(20 41 23)"/></svg>`;
+  const rotations = [-18,-10,6,16,-8,22,-14,9,-20,13,-5,19,-11,7,-24,15];
+  const pawObs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('stamped'); pawObs.unobserve(e.target); } }); }, { threshold: 0.15 });
+  function spawnPawPrints() {
+    const ph = document.body.scrollHeight, step = 380, count = Math.min(Math.floor((ph-400)/step),20);
+    for (let i=0;i<count;i++) { const div=document.createElement('div'),rot=rotations[i%rotations.length]; div.className='paw-print'; div.style.cssText=`top:${500+i*step}px;${i%2===0?'left:6px':'right:6px'};--rot:${rot}deg;`; div.innerHTML=PAW_SVG; document.body.appendChild(div); pawObs.observe(div); }
+  }
+  window.addEventListener('load', spawnPawPrints);
+  const animalObs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in-scene'),220); animalObs.unobserve(e.target); } }); }, { threshold: 0.2 });
+  document.querySelectorAll('.section-animal').forEach(el => { animalObs.observe(el); el.addEventListener('click',(e)=>{ e.stopPropagation(); el.classList.remove('sa-clicked'); void el.offsetWidth; el.classList.add('sa-clicked'); }); el.addEventListener('animationend',()=>el.classList.remove('sa-clicked')); });
+</script>
+</body>
+</html>
